@@ -25,13 +25,15 @@ export function StickyCTA({ guestMode = false, onAlertClick }: StickyCTAProps) {
             <span className="mt-1 text-xs font-medium">{guestMode ? "Review" : "Availability"}</span>
           </a>
           {guestMode ? (
-            <Link
-              href="/orderfood"
+            <a
+              href="https://guest.hotelexcella.in/order-food?property=hotel-excella"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex flex-col items-center justify-center py-3 text-white transition-colors hover:bg-[#141414]"
             >
               <UtensilsCrossed className="h-5 w-5" />
               <span className="mt-1 text-xs font-medium">Order Food</span>
-            </Link>
+            </a>
           ) : (
             <Link
               href="/prebook"

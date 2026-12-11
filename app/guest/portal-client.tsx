@@ -68,7 +68,8 @@ export default function GuestPortalClient() {
         icon: UtensilsCrossed,
         title: "Food Menu",
         description: "Order food directly to your room",
-        href: "/orderfood",
+        href: "https://guest.hotelexcella.in/order-food?property=hotel-excella",
+        external: true,
       },
       {
         icon: BedDouble,
@@ -146,9 +147,14 @@ export default function GuestPortalClient() {
             <Link href="/review" className="block rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/90">
               Review Us
             </Link>
-            <Link href="/orderfood" className="block rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/90">
+            <a
+              href="https://guest.hotelexcella.in/order-food?property=hotel-excella"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/90"
+            >
               Food Menu
-            </Link>
+            </a>
             <Link href="/prebook" className="block rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/90">
               Enquiry
             </Link>
@@ -331,7 +337,14 @@ export default function GuestPortalClient() {
                     <Link href="/review" className="hover:text-[#d7b35f]">Review Us</Link>
                   </li>
                   <li>
-                    <Link href="/orderfood" className="hover:text-[#d7b35f]">Food Menu</Link>
+                    <a
+                      href="https://guest.hotelexcella.in/order-food?property=hotel-excella"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#d7b35f]"
+                    >
+                      Food Menu
+                    </a>
                   </li>
                   <li>
                     <a href="https://book.hotelexcella.in/whatsapp-booking" target="_blank" rel="noopener noreferrer" className="hover:text-[#d7b35f]">

@@ -8,6 +8,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/orderfood",
+        destination: "https://guest.hotelexcella.in/order-food?property=hotel-excella",
+        permanent: false,
+      },
+    ]
+  },
 }
 
 export default nextConfig
