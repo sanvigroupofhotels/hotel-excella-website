@@ -191,10 +191,48 @@ Visakhapatnam
       console.log(guestEmailBody)
     }
 
+    // Forward enquiry to Hotel Excella PMS so Reception gets an instant notification & CRM lead
+    const pmsEnquiryUrl =
+      process.env.PMS_ENQUIRY_URL || "https://ops.hotelexcella.in/api/public/website-enquiry"
+    const pmsPayload = {
+      guest_name: String(guestName || "").trim(),
+      phone: String(mobile || "").trim(),
+      email: typeof email === "string" ? email.trim() : "",
+      check_in: /^\d{4}-\d{2}-\d{2}$/.test(String(checkIn || "")) ? String(checkIn) : undefined,
+      check_out: /^\d{4}-\d{2}-\d{2}$/.test(String(checkOut || "")) ? String(checkOut) : undefined,
+      adults: Number.isFinite(Number(adults)) ? Math.max(0, Math.min(60, Number(adults))) : 2,
+      children: Number.isFinite(Number(children)) ? Math.max(0, Math.min(40, Number(children))) : 0,
+      rooms: Number.isFinite(Number(rooms)) ? Math.max(1, Math.min(20, Number(rooms))) : 1,
+      room_type_name: typeof roomPreference === "string" ? roomPreference.trim() : undefined,
+      notes: `[Website Enquiry · hotelexcella.in] ${specialRequests ? String(specialRequests).trim() : "Submitted via Enquire button"}`,
+      source_channel: "Website",
+      property_id: "hotel-excella",
+    }
+    const pmsHeaders: Record<string, string> = { "Content-Type": "application/json" }
+    if (process.env.PMS_WEBSITE_API_KEY) {
+      pmsHeaders["x-website-order-key"] = process.env.PMS_WEBSITE_API_KEY
+    }
+    const pmsNotifyPromise = fetch(pmsEnquiryUrl, {
+      method: "POST",
+      headers: pmsHeaders,
+      body: JSON.stringify(pmsPayload),
+      signal: AbortSignal.timeout(5000),
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          console.error("Failed to forward website enquiry to PMS:", res.status, await res.text())
+        }
+      })
+      .catch((err) => {
+        console.error("PMS website enquiry bridge error:", err)
+      })
+
+    await pmsNotifyPromise
+
     return NextResponse.json({ 
       success: true, 
       message: "Booking request submitted successfully",
-      redirectUrl: "https://book.hotelexcella.in/whatsapp-booking"
+      redirectUrl: "https://book.hotelexcella.in"
     })
   } catch (error) {
     console.error("Error processing booking request:", error)
