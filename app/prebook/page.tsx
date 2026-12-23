@@ -5,6 +5,10 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { StickyCTA } from "@/components/sticky-cta"
 import {
+  buildTrackedBookingUrl,
+  getStoredWebsiteAttribution,
+} from "@/lib/attribution"
+import {
   Calendar,
   User,
   Phone,
@@ -78,7 +82,10 @@ export default function PrebookPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          attribution: getStoredWebsiteAttribution() ?? undefined,
+        }),
       })
 
       if (!response.ok) {
@@ -512,7 +519,10 @@ export default function PrebookPage() {
             <button
               type="button"
               onClick={() => {
-                window.location.href = "https://book.hotelexcella.in/whatsapp-booking"
+                window.location.href = buildTrackedBookingUrl(
+                  "https://book.hotelexcella.in/whatsapp-booking",
+                  getStoredWebsiteAttribution(),
+                )
               }}
               className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition-all hover:bg-primary/90"
             >

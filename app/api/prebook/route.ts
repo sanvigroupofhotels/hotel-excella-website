@@ -1,4 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
+import {
+  buildTrackedBookingUrl,
+  sanitizeWebsiteAttribution,
+} from "@/lib/attribution"
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,7 +18,9 @@ export async function POST(request: NextRequest) {
       rooms = "1",
       roomPreference,
       specialRequests,
+      attribution,
     } = body
+    const cleanAttribution = sanitizeWebsiteAttribution(attribution)
     const submissionTimestamp = new Date().toISOString()
 
 
@@ -207,6 +213,7 @@ Visakhapatnam
       notes: `[Website Enquiry · hotelexcella.in] ${specialRequests ? String(specialRequests).trim() : "Submitted via Enquire button"}`,
       source_channel: "Website",
       property_id: "hotel-excella",
+      ...(cleanAttribution ? { attribution: cleanAttribution } : {}),
     }
     const pmsHeaders: Record<string, string> = { "Content-Type": "application/json" }
     if (process.env.PMS_WEBSITE_API_KEY) {
@@ -232,7 +239,7 @@ Visakhapatnam
     return NextResponse.json({ 
       success: true, 
       message: "Booking request submitted successfully",
-      redirectUrl: "https://book.hotelexcella.in"
+      redirectUrl: buildTrackedBookingUrl("https://book.hotelexcella.in", cleanAttribution)
     })
   } catch (error) {
     console.error("Error processing booking request:", error)

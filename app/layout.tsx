@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
+import { AttributionTracker } from '@/components/attribution-tracker'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -82,6 +84,10 @@ export default function RootLayout({
             gtag('config', 'G-D4JVDMJVBH');
           `}
         </Script>
+
+        <Suspense fallback={null}>
+          <AttributionTracker />
+        </Suspense>
 
         {children}
 
