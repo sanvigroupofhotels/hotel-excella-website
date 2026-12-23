@@ -40,6 +40,8 @@ export interface WebsiteAttribution {
   fbclid?: string | null
   landing_path?: string | null
   referrer_host?: string | null
+  first_touch_at?: string | null
+  last_non_direct_click_at?: string | null
   captured_at?: string | null
 }
 
@@ -65,6 +67,8 @@ export function sanitizeWebsiteAttribution(
     fbclid: cleanStr(raw.fbclid, 200),
     landing_path: cleanStr(raw.landing_path, 200),
     referrer_host: cleanStr(raw.referrer_host, 120),
+    first_touch_at: cleanStr(raw.first_touch_at, 40),
+    last_non_direct_click_at: cleanStr(raw.last_non_direct_click_at, 40),
     captured_at: cleanStr(raw.captured_at, 40),
   }
 }
@@ -81,8 +85,9 @@ export function isWebsiteAttributionExpired(
   windowDays = ATTRIBUTION_WINDOW_DAYS,
   now: Date = new Date(),
 ): boolean {
-  if (!attr?.captured_at) return false
-  const capturedMs = new Date(attr.captured_at).getTime()
+  const refTimestamp = attr?.last_non_direct_click_at ?? attr?.captured_at ?? attr?.first_touch_at
+  if (!refTimestamp) return false
+  const capturedMs = new Date(refTimestamp).getTime()
   if (Number.isNaN(capturedMs)) return true
   const maxAgeMs = Math.max(1, windowDays) * 86_400_000
   return now.getTime() - capturedMs > maxAgeMs
@@ -110,10 +115,16 @@ export function parseWebsiteAttributionFromSearch(
     fbclid: qs.get("fbclid"),
     landing_path: opts?.landingPath ?? null,
     referrer_host: opts?.referrerHost ?? null,
+    first_touch_at: nowIso,
+    last_non_direct_click_at: null,
     captured_at: nowIso,
   })
   if (!candidate) return null
-  if (!hasCampaignAttributionSignal(candidate) && !candidate.landing_path && !candidate.referrer_host) {
+  if (hasCampaignAttributionSignal(candidate)) {
+    candidate.last_non_direct_click_at = nowIso
+    return candidate
+  }
+  if (!candidate.landing_path && !candidate.referrer_host) {
     return null
   }
   return candidate
@@ -121,9 +132,10 @@ export function parseWebsiteAttributionFromSearch(
 
 /**
  * 30-day Last Non-Direct Click merge:
- * - Expired existing attribution is discarded.
- * - Incoming campaign/click signals overwrite campaign/click fields while preserving
- *   the first `landing_path`, `referrer_host`, and `captured_at`.
+ * - Expired existing attribution is discarded (checked against `last_non_direct_click_at`).
+ * - Incoming campaign/click signals overwrite campaign/click fields, refresh
+ *   `last_non_direct_click_at` (and `captured_at`), and preserve the first
+ *   `landing_path`, `referrer_host`, and `first_touch_at`.
  * - Direct navigation (no campaign/click signal) never overwrites existing attribution.
  */
 export function mergeWebsiteAttribution(
@@ -139,11 +151,19 @@ export function mergeWebsiteAttribution(
   const cleanIncoming = sanitizeWebsiteAttribution(incoming)
 
   if (cleanIncoming && hasCampaignAttributionSignal(cleanIncoming)) {
+    const clickTs =
+      cleanIncoming.last_non_direct_click_at ?? cleanIncoming.captured_at ?? now.toISOString()
     return {
       ...cleanIncoming,
       landing_path: cleanExisting?.landing_path ?? cleanIncoming.landing_path ?? null,
       referrer_host: cleanExisting?.referrer_host ?? cleanIncoming.referrer_host ?? null,
-      captured_at: cleanExisting?.captured_at ?? cleanIncoming.captured_at ?? now.toISOString(),
+      first_touch_at:
+        cleanExisting?.first_touch_at ??
+        cleanExisting?.captured_at ??
+        cleanIncoming.first_touch_at ??
+        now.toISOString(),
+      last_non_direct_click_at: clickTs,
+      captured_at: clickTs,
     }
   }
 

@@ -32,6 +32,8 @@ describe("Website Attribution Pass-Through", () => {
     assert.equal(parsed.fbclid, "fb-4")
     assert.equal(parsed.landing_path, "/rooms")
     assert.equal(parsed.referrer_host, "www.google.com")
+    assert.equal(parsed.first_touch_at, now.toISOString())
+    assert.equal(parsed.last_non_direct_click_at, now.toISOString())
     assert.equal(parsed.captured_at, now.toISOString())
     assert.equal("consent_analytics" in parsed, false)
   })
@@ -69,7 +71,7 @@ describe("Website Attribution Pass-Through", () => {
     assert.equal(afterDirect?.landing_path, "/")
     assert.equal(afterDirect?.captured_at, t1.toISOString())
 
-    // Subsequent paid click updates campaign fields while preserving first landing_path/referrer_host/captured_at
+    // Subsequent paid click updates campaign fields and last_non_direct_click_at while preserving first landing_path/referrer_host/first_touch_at
     const secondPaid = parseWebsiteAttributionFromSearch("?utm_source=meta&fbclid=fb-second", {
       landingPath: "/amenities",
       referrerHost: "l.instagram.com",
@@ -81,7 +83,35 @@ describe("Website Attribution Pass-Through", () => {
     assert.equal(afterSecondPaid?.gclid, null)
     assert.equal(afterSecondPaid?.landing_path, "/")
     assert.equal(afterSecondPaid?.referrer_host, "www.google.com")
-    assert.equal(afterSecondPaid?.captured_at, t1.toISOString())
+    assert.equal(afterSecondPaid?.first_touch_at, t1.toISOString())
+    assert.equal(afterSecondPaid?.last_non_direct_click_at, t3.toISOString())
+    assert.equal(afterSecondPaid?.captured_at, t3.toISOString())
+  })
+
+  it("keeps attribution valid for 30 days after a day-25 paid campaign visit following a day-1 direct visit", () => {
+    const day1 = new Date("2026-12-01T10:00:00.000Z")
+    const day25 = new Date("2026-12-26T10:00:00.000Z")
+    const day40 = new Date("2027-01-10T10:00:00.000Z") // 40 days after day1, 15 days after day25
+    const day56 = new Date("2027-01-26T10:00:00.000Z") // 31 days after day25
+
+    const directLanding = parseWebsiteAttributionFromSearch("", {
+      landingPath: "/rooms",
+      referrerHost: "www.bing.com",
+      now: day1,
+    })
+    const paidVisit = parseWebsiteAttributionFromSearch("?utm_source=google&gclid=g-day25", {
+      landingPath: "/contact",
+      referrerHost: "www.google.com",
+      now: day25,
+    })
+
+    const merged = mergeWebsiteAttribution(directLanding, paidVisit, 30, day25)
+    assert.equal(merged?.first_touch_at, day1.toISOString())
+    assert.equal(merged?.last_non_direct_click_at, day25.toISOString())
+    assert.equal(merged?.landing_path, "/rooms")
+    assert.equal(merged?.referrer_host, "www.bing.com")
+    assert.equal(isWebsiteAttributionExpired(merged, 30, day40), false)
+    assert.equal(isWebsiteAttributionExpired(merged, 30, day56), true)
   })
 
   it("forwards attribution only to booking-engine URLs while preserving existing query params and fragments", () => {
