@@ -22,7 +22,7 @@ import {
   ClipboardCheck,
 } from "lucide-react"
 
-const bookingUrl = "https://book.hotelexcella.in/whatsapp-booking"
+const bookingUrl = "https://book.hotelexcella.in/booknow"
 
 const valueCards = [
   {

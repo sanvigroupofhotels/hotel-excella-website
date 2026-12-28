@@ -15,6 +15,11 @@ const nextConfig = {
         destination: "https://guest.hotelexcella.in/order-food?property=hotel-excella",
         permanent: false,
       },
+      {
+        source: "/review",
+        destination: "https://guest.hotelexcella.in/review?property=hotel-excella",
+        permanent: false,
+      },
     ]
   },
 }
