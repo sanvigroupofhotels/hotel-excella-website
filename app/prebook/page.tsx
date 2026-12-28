@@ -520,7 +520,7 @@ export default function PrebookPage() {
               type="button"
               onClick={() => {
                 window.location.href = buildTrackedBookingUrl(
-                  "https://book.hotelexcella.in/whatsapp-booking",
+                  "https://book.hotelexcella.in/booknow",
                   getStoredWebsiteAttribution(),
                 )
               }}
