@@ -95,17 +95,17 @@ test("rendered homepage HTML has canonical URL, unified JSON-LD entity graph, an
 test("next.config.mjs redirects preserve /review and /rooms/mapple-room -> /rooms/maple-room", async () => {
   const redirects = await nextConfig.redirects()
   const reviewRedirect = redirects.find((r) => r.source === "/review")
-  const mappleRedirect = redirects.find((r) => r.source === "/rooms/mapple-room")
-  const mapleRedirect = redirects.find((r) => r.source === "/rooms/maple-room")
+  const misspelledMapleRedirect = redirects.find((r) => r.source === "/rooms/mapple-room")
+  const canonicalMapleRedirect = redirects.find((r) => r.source === "/rooms/maple-room")
 
   assert.ok(reviewRedirect)
   assert.equal(reviewRedirect.destination, "https://guest.hotelexcella.in/review?property=hotel-excella")
   assert.equal(reviewRedirect.permanent, false)
 
-  assert.ok(mappleRedirect)
-  assert.equal(mappleRedirect.destination, "/rooms/maple-room")
-  assert.equal(mappleRedirect.permanent, true)
-  assert.equal(mapleRedirect, undefined)
+  assert.ok(misspelledMapleRedirect)
+  assert.equal(misspelledMapleRedirect.destination, "/rooms/maple-room")
+  assert.equal(misspelledMapleRedirect.permanent, true)
+  assert.equal(canonicalMapleRedirect, undefined)
 })
 
 test("reviews.ts and review-carousel.tsx carry verified 4.5 / 1,757 Google stats, non-synthetic dates, and Read Reviews CTA", () => {
