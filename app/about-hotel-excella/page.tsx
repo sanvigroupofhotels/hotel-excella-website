@@ -85,7 +85,7 @@ export default function AboutHotelExcellaPage() {
                   Rushikonda routes and important local neighborhoods such as Vishalakshi Nagar and MVP Colony.
                 </p>
                 <p>
-                  Guests can contact the hotel directly before arrival, compare the Oak Room and Mapple Room, ask about
+                  Guests can contact the hotel directly before arrival, compare the Oak Room and Maple Room, ask about
                   travel plans and book with clarity. This independent approach keeps the experience personal and avoids
                   generic hospitality language that does not help guests make decisions.
                 </p>

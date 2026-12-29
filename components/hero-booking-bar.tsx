@@ -20,10 +20,19 @@ export function HeroBookingBar() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    const validIn = checkIn && checkIn >= today ? checkIn : today
+    let validOut = checkOut && checkOut > validIn ? checkOut : tomorrow
+    if (validOut <= validIn) {
+      const nextDay = new Date(`${validIn}T00:00:00`)
+      nextDay.setDate(nextDay.getDate() + 1)
+      validOut = formatLocalYmd(nextDay)
+    }
+    const parsedGuests = Math.min(6, Math.max(1, Number(guests) || 2))
     const params = new URLSearchParams({
-      check_in: checkIn || today,
-      check_out: checkOut && checkOut > checkIn ? checkOut : tomorrow,
-      guests: guests || "2",
+      check_in: validIn,
+      check_out: validOut,
+      adults: String(parsedGuests),
+      guests: String(parsedGuests),
     })
     window.open(
       `https://book.hotelexcella.in/booknow?${params.toString()}`,
@@ -96,7 +105,7 @@ export function HeroBookingBar() {
             <option value="1" className="text-black">1 Guest</option>
             <option value="2" className="text-black">2 Guests</option>
             <option value="3" className="text-black">3 Guests</option>
-            <option value="4" className="text-black">4+ Guests</option>
+            <option value="4" className="text-black">4 Guests</option>
           </select>
         </div>
 

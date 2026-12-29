@@ -74,16 +74,16 @@ export default function GuestPortalClient() {
       },
       {
         icon: BedDouble,
-        title: "Book / Extend Stay",
-        description: "Extend your stay or book again at best direct rates",
+        title: "Book Again / Extend Stay",
+        description: "Returning guest? Extend or book direct at live best rates",
         href: "https://book.hotelexcella.in/booknow",
         external: true,
       },
       {
         icon: Phone,
         title: "Reception Help",
-        description: "Dial 9 or call reception anytime",
-        href: "tel:+917702483811",
+        description: "Dial 9 or call +91 9985908131 anytime",
+        href: "tel:+919985908131",
       },
       {
         icon: AlertCircle,

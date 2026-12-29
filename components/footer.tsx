@@ -28,7 +28,7 @@ const attractionHubLinks = [
 const roomHubLinks = [
   { name: "Rooms", href: "/rooms" },
   { name: "Oak Room (Queen Executive)", href: "/rooms/oak-room" },
-  { name: "Maple Room (King Executive)", href: "/rooms/mapple-room" },
+  { name: "Maple Room (King Executive)", href: "/rooms/maple-room" },
 ]
 
 const hotelGuideLinks = [

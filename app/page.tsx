@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { StickyCTA } from "@/components/sticky-cta"
+import { HeroBookingBar } from "@/components/hero-booking-bar"
 import { ReviewCarousel } from "@/components/reviews/review-carousel"
 import { JsonLd } from "@/components/seo/json-ld"
 import { hotelSchema, localBusinessSchema, organizationSchema } from "@/lib/seo/schema"
@@ -62,8 +63,10 @@ const valueCards = [
 
 const rooms = [
   {
-    name: "Queen Executive Room",
+    name: "Oak Room (Queen Executive)",
+    bookingParam: "Oak Room",
     slug: "oak-room",
+    specs: "180 sq. ft. · Queen Bed · Up to 3 Adults + 2 Children",
     description:
       "Comfortable queen bed room with a clean modern layout designed for couples, solo guests and families seeking a premium stay experience.",
     image:
@@ -71,8 +74,10 @@ const rooms = [
     highlights: ["Queen Size Bed", "Family Friendly", "Air Conditioned"],
   },
   {
-    name: "King Executive Room",
-    slug: "mapple-room",
+    name: "Maple Room (King Executive)",
+    bookingParam: "Maple Room",
+    slug: "maple-room",
+    specs: "210 sq. ft. · King Bed · Up to 3 Adults + 2 Children",
     description:
       "Spacious king bed room offering elevated comfort, stylish interiors and a relaxing premium stay for couples, families and business travellers.",
     image:
@@ -85,23 +90,18 @@ const galleryImages = [
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/exterior-nVoa2Cga1MFRzoV6YEywjt23i2QKvv.png",
     alt: "Hotel Excella Exterior",
-    className: "lg:col-span-2 lg:row-span-2",
   },
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/room1-gwtPWoLoADzaldmYrRdj4539Sv4Zli.jpg",
-    alt: "Queen Executive Room",
+    alt: "Oak Room (Queen Executive)",
   },
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/room2-UfQMHpyryUBdNLST83IpWIvfh3PizR.jpg",
-    alt: "King Executive Room",
+    alt: "Maple Room (King Executive)",
   },
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/dining-cjkV0vqP1I6CQ10QQEYvazUmhUKlTX.jpg",
     alt: "Dining Area",
-  },
-  {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/lobby-nEEo9EQvawS3OCTf8VMen4Ct2sycAS.jpg",
-    alt: "Lobby Area",
   },
 ]
 
@@ -134,7 +134,9 @@ export default function HomePage() {
                 Premium comfort in the heart of Vizag with elegant rooms, warm service, and a seamless booking experience.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <HeroBookingBar />
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <a
                   href={bookingUrl}
                   target="_blank"
@@ -208,6 +210,9 @@ export default function HomePage() {
                   </div>
                   <div className="p-6">
                     <h3 className="font-serif text-2xl font-bold text-foreground">{room.name}</h3>
+                    <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                      {room.specs}
+                    </p>
                     <p className="mt-2 text-muted-foreground">{room.description}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {room.highlights.map((highlight) => (
@@ -228,7 +233,7 @@ export default function HomePage() {
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                       <a
-                        href={bookingUrl}
+                        href={`${bookingUrl}?room=${encodeURIComponent(room.bookingParam)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90"
@@ -254,7 +259,7 @@ export default function HomePage() {
               {galleryImages.map((image) => (
                 <div
                   key={image.alt}
-                  className={`group relative aspect-square overflow-hidden rounded-2xl ${image.className ?? ""}`}
+                  className="group relative aspect-square overflow-hidden rounded-2xl"
                 >
                   <Image
                     src={image.src}
