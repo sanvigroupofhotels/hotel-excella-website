@@ -158,7 +158,7 @@ export default async function RoomSeoPage({ params }: Props) {
           <div className="mx-auto max-w-5xl rounded-3xl bg-primary p-8 text-center text-primary-foreground md:p-12">
             <h2 className="font-serif text-3xl font-bold md:text-4xl">Ready to book {page.roomName}?</h2>
             <p className="mx-auto mt-4 max-w-2xl text-primary-foreground/80">
-              Book direct or message Hotel Excella on WhatsApp to compare the Oak Room and Mapple Room before confirming your stay.
+              Book direct or message Hotel Excella on WhatsApp to compare the Oak Room and Maple Room before confirming your stay.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-background px-6 py-3 font-semibold text-foreground">
