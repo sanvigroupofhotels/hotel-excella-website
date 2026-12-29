@@ -13,10 +13,17 @@ export interface FeaturedReview {
 
 export const GOOGLE_LISTING_RATING = "4.5"
 export const GOOGLE_LISTING_REVIEW_COUNT = "1,757"
+export const GOOGLE_LISTING_VERIFIED_DATE = "Dec 2026"
+export const GOOGLE_LISTING_SOURCE_URL = "https://maps.app.goo.gl/hmDNQ47P6V2GVUhC7"
 
 /**
- * Verbatim recent 5-star reviews observed on Hotel Excella's Google Maps listing
- * (https://maps.app.goo.gl/hmDNQ47P6V2GVUhC7, verified December 29, 2026).
+ * Snapshot of Hotel Excella's Google Maps listing (not a live API feed).
+ * Verified on 2026-12-29 at https://maps.app.goo.gl/hmDNQ47P6V2GVUhC7.
+ *
+ * Refresh process (quarterly or after major review milestones):
+ * 1. Open GOOGLE_LISTING_SOURCE_URL in a browser and read the current overall rating and review count.
+ * 2. Update GOOGLE_LISTING_RATING, GOOGLE_LISTING_REVIEW_COUNT, and GOOGLE_LISTING_VERIFIED_DATE.
+ * 3. Replace/add featuredReviews using verbatim guest quotes, month-level dateLabel, and observedRelativeAge.
  */
 export const featuredReviews: FeaturedReview[] = [
   {

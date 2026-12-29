@@ -6,6 +6,7 @@ import { ReviewCard } from "./review-card"
 import {
   GOOGLE_LISTING_RATING,
   GOOGLE_LISTING_REVIEW_COUNT,
+  GOOGLE_LISTING_VERIFIED_DATE,
   type FeaturedReview,
 } from "@/lib/reviews"
 import { site } from "@/lib/seo/constants"
@@ -71,7 +72,7 @@ export function ReviewCarousel({
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
             <span>
-              {GOOGLE_LISTING_RATING} ★ on Google · {GOOGLE_LISTING_REVIEW_COUNT} Reviews
+              {GOOGLE_LISTING_RATING} ★ on Google · {GOOGLE_LISTING_REVIEW_COUNT} Reviews · Verified {GOOGLE_LISTING_VERIFIED_DATE}
             </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground">

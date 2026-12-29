@@ -73,6 +73,10 @@ test("rendered homepage HTML has canonical URL, unified JSON-LD entity graph, an
   assert.equal(hotel.checkinTime, "13:00:00+05:30")
   assert.equal(hotel.checkoutTime, "11:00:00+05:30")
   assert.equal(hotel.potentialAction?.["@type"], "ReserveAction")
+  assert.equal(
+    hotel.potentialAction?.target?.urlTemplate,
+    "https://book.hotelexcella.in/booknow?check_in={check_in}&check_out={check_out}&adults={adults}",
+  )
   assert.equal(hotel.containsPlace?.length, 2)
   assert.deepEqual(
     hotel.containsPlace.map((r) => r["@id"]),
@@ -108,6 +112,8 @@ test("reviews.ts and review-carousel.tsx carry verified 4.5 / 1,757 Google stats
   const reviewsSrc = fs.readFileSync(path.join(ROOT, "lib/reviews.ts"), "utf8")
   assert.match(reviewsSrc, /GOOGLE_LISTING_RATING = "4\.5"/)
   assert.match(reviewsSrc, /GOOGLE_LISTING_REVIEW_COUNT = "1,757"/)
+  assert.match(reviewsSrc, /GOOGLE_LISTING_VERIFIED_DATE = "Dec 2026"/)
+  assert.match(reviewsSrc, /Refresh process/)
   assert.match(reviewsSrc, /Dr Manoj K Deva/)
   assert.match(reviewsSrc, /Saurabh Warad/)
   assert.match(reviewsSrc, /Gopalan Iyer/)
