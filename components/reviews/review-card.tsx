@@ -38,7 +38,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
       <div className="flex items-center justify-between pt-4 border-t border-border">
         <div>
           <p className="text-sm font-semibold text-foreground">{review.guestName}</p>
-          <p className="text-xs text-muted-foreground">Verified Guest Stay</p>
+          <p className="text-xs text-muted-foreground">Google Review · {review.dateLabel}</p>
         </div>
         <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary capitalize">
           {review.category}

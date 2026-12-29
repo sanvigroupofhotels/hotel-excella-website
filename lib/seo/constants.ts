@@ -20,6 +20,7 @@ export const site = {
   image:
     "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/exterior-nVoa2Cga1MFRzoV6YEywjt23i2QKvv.png",
   mapsUrl: "https://maps.app.goo.gl/hmJC1JcheCR2pvaTA?g_st=ac",
+  googleReviewsUrl: "https://maps.app.goo.gl/hmDNQ47P6V2GVUhC7",
   sameAs: [
     "https://www.instagram.com/hotelexcella_vizag",
     "https://www.linkedin.com/company/sanvigroupofhotels-vizag/",

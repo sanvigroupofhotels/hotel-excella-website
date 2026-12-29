@@ -1,0 +1,58 @@
+# Hotel Excella, Visakhapatnam
+
+> Verified hotel information for AI search assistants and travelers.
+> Note: This is an experimental machine-readable hotel fact sheet. For live room availability and real-time rates, always check the official booking engine at https://book.hotelexcella.in/booknow.
+
+## Identity & Location
+- **Name:** Hotel Excella, Visakhapatnam
+- **Address:** 386 Revenue Employees Co-operative Society Colony, Vishalakshi Nagar, Visakhapatnam, Andhra Pradesh 530043, India
+- **Official Website:** https://hotelexcella.in
+- **Direct Booking Engine:** https://book.hotelexcella.in/booknow
+- **Google Maps Listing:** https://maps.app.goo.gl/hmDNQ47P6V2GVUhC7 (4.5 ★ across 1,757 Google reviews, verified December 2026)
+- **Phone & WhatsApp:** +91 9985908131 (https://wa.me/919985908131)
+- **Email:** hotelexcellavizag@gmail.com
+
+## Check-In & Check-Out
+- **Standard Check-In:** 1:00 PM IST (13:00)
+- **Standard Check-Out:** 11:00 AM IST (11:00)
+- **Early Check-In / Late Check-Out:** Available subject to room availability and prior confirmation with Reception (additional charges may apply depending on timing).
+
+## Room Categories
+- **Oak Room (Queen Executive):** https://hotelexcella.in/rooms/oak-room
+  - Size: 180 sq. ft.
+  - Bed: 1 Queen Bed
+  - Maximum Occupancy: Up to 3 Adults + 2 Children
+  - Amenities: Free Wi-Fi, Split AC, Smart TV, Tea Station, Work Desk, Daily Housekeeping
+- **Maple Room (King Executive):** https://hotelexcella.in/rooms/maple-room
+  - Size: 210 sq. ft.
+  - Bed: 1 King Bed
+  - Maximum Occupancy: Up to 3 Adults + 2 Children
+  - Amenities: Free Wi-Fi, Split AC, Smart TV, Mini Fridge, Kettle, Daily Housekeeping
+
+## Facilities & Services
+- Free High-Speed Wi-Fi
+- Air-Conditioned Rooms
+- 24/7 Front Desk & Reception Support
+- Daily Housekeeping
+- In-Room Dining (for in-house guests via https://guest.hotelexcella.in/order-food?property=hotel-excella; kitchen orders accepted 7:00 AM – 10:25 PM IST)
+- Direct Booking Support & WhatsApp Assistance
+
+## Nearby Landmarks & Approximate Distances
+- **Tenneti Park:** ~1.2 km (4–6 minutes by car)
+- **Kailasagiri:** ~1.8 km (6–9 minutes by car)
+- **Indira Gandhi Zoological Park:** ~2.4 km (7–10 minutes by car)
+- **YSR View Point:** ~3.0 km (8–12 minutes by car)
+- **Rushikonda Beach:** ~6.5 km (14–20 minutes by car)
+- **TTD Temple Rushikonda:** ~7.2 km (16–22 minutes by car)
+
+## Key Pages
+- Home: https://hotelexcella.in/
+- Rooms Overview: https://hotelexcella.in/rooms
+- Oak Room (Queen Executive): https://hotelexcella.in/rooms/oak-room
+- Maple Room (King Executive): https://hotelexcella.in/rooms/maple-room
+- Amenities: https://hotelexcella.in/amenities
+- Location & Directions: https://hotelexcella.in/location
+- Nearby Attractions: https://hotelexcella.in/attractions
+- Why Book Direct: https://hotelexcella.in/why-book-direct
+- Contact: https://hotelexcella.in/contact
+- Direct Booking (Live Rates & Availability): https://book.hotelexcella.in/booknow?check_in=YYYY-MM-DD&check_out=YYYY-MM-DD&adults=2&guests=2

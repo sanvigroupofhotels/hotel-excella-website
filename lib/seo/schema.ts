@@ -54,9 +54,13 @@ export function hotelSchema() {
     telephone: site.phonePrimary,
     email: site.email,
     priceRange: "₹₹",
+    checkinTime: "13:00:00+05:30",
+    checkoutTime: "11:00:00+05:30",
+    hasMap: site.googleReviewsUrl,
     address: postalAddress,
     geo,
     sameAs: site.sameAs,
+    parentOrganization: { "@id": `${site.url}/#organization` },
     amenityFeature: [
       "Free WiFi",
       "Air Conditioning",
@@ -68,6 +72,39 @@ export function hotelSchema() {
       name,
       value: true,
     })),
+    containsPlace: [
+      {
+        "@type": "HotelRoom",
+        name: "Oak Room (Queen Executive)",
+        url: `${site.url}/rooms/oak-room`,
+        floorSize: { "@type": "QuantitativeValue", value: 180, unitCode: "FTK" },
+        bed: { "@type": "BedDetails", numberOfBeds: 1, typeOfBed: "Queen" },
+        occupancy: { "@type": "QuantitativeValue", maxValue: 5 },
+      },
+      {
+        "@type": "HotelRoom",
+        name: "Maple Room (King Executive)",
+        url: `${site.url}/rooms/maple-room`,
+        floorSize: { "@type": "QuantitativeValue", value: 210, unitCode: "FTK" },
+        bed: { "@type": "BedDetails", numberOfBeds: 1, typeOfBed: "King" },
+        occupancy: { "@type": "QuantitativeValue", maxValue: 5 },
+      },
+    ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${site.bookingUrl}?check_in={check_in}&check_out={check_out}&adults={adults}`,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "LodgingReservation",
+        name: "Book a Room at Hotel Excella",
+      },
+    },
     makesOffer: {
       "@type": "Offer",
       itemOffered: {

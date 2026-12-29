@@ -6,8 +6,8 @@ import { StickyCTA } from "@/components/sticky-cta"
 import { HeroBookingBar } from "@/components/hero-booking-bar"
 import { ReviewCarousel } from "@/components/reviews/review-carousel"
 import { JsonLd } from "@/components/seo/json-ld"
-import { hotelSchema, localBusinessSchema, organizationSchema } from "@/lib/seo/schema"
-import { featuredReviews, getRandomReviews } from "@/lib/reviews"
+import { faqSchema, hotelSchema, localBusinessSchema, organizationSchema } from "@/lib/seo/schema"
+import { featuredReviews } from "@/lib/reviews"
 import { motion } from "framer-motion"
 import {
   MapPin,
@@ -105,10 +105,66 @@ const galleryImages = [
   },
 ]
 
+const homepageFaqs = [
+  {
+    question: "What time is check-in?",
+    answer: "Standard check-in at Hotel Excella is 1:00 PM IST.",
+  },
+  {
+    question: "What time is check-out?",
+    answer: "Standard check-out is 11:00 AM IST.",
+  },
+  {
+    question: "Where is Hotel Excella located?",
+    answer:
+      "Hotel Excella is located at 386 Revenue Employees Co-operative Society Colony, Vishalakshi Nagar, Visakhapatnam, Andhra Pradesh 530043.",
+  },
+  {
+    question: "How far is the hotel from Beach Road?",
+    answer:
+      "Hotel Excella sits near the Beach Road coastal corridor in Vishalakshi Nagar, with Tenneti Park and beach viewpoints approximately 1.2 km away.",
+  },
+  {
+    question: "How far is the hotel from Kailasagiri?",
+    answer:
+      "Kailasagiri is approximately 1.8 km from Hotel Excella, typically a 6–9 minute drive.",
+  },
+  {
+    question: "What room types are available?",
+    answer:
+      "Hotel Excella offers two room categories: the Oak Room (Queen Executive, 180 sq. ft., 1 Queen Bed) and the Maple Room (King Executive, 210 sq. ft., 1 King Bed).",
+  },
+  {
+    question: "Are rooms suitable for families?",
+    answer:
+      "Yes. Both Oak and Maple rooms are family-friendly and accommodate up to 3 adults and 2 children.",
+  },
+  {
+    question: "Is early check-in available?",
+    answer:
+      "Early check-in is subject to room availability and prior confirmation with Reception (additional charges may apply depending on timing). Please contact +91 9985908131 before arrival.",
+  },
+  {
+    question: "What facilities are available?",
+    answer:
+      "Guests have free high-speed Wi-Fi, split air conditioning, Smart TV, daily housekeeping, 24/7 Reception support, and in-room dining between 7:00 AM and 10:25 PM IST.",
+  },
+  {
+    question: "How can guests book directly?",
+    answer:
+      "Use the Check Rates search bar or any Book Now button on this website to visit https://book.hotelexcella.in/booknow for live room availability and instant confirmation.",
+  },
+  {
+    question: "How can guests contact the hotel?",
+    answer:
+      "Call or WhatsApp Reception 24/7 at +91 9985908131, or email hotelexcellavizag@gmail.com.",
+  },
+]
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
-      <JsonLd data={[organizationSchema(), hotelSchema(), localBusinessSchema()]} />
+      <JsonLd data={[organizationSchema(), hotelSchema(), localBusinessSchema(), faqSchema(homepageFaqs)]} />
       <Header />
 
       <main>
@@ -283,10 +339,34 @@ export default function HomePage() {
           </div>
         </section>
 
-        <ReviewCarousel 
-          reviews={getRandomReviews(3)} 
+        <ReviewCarousel
+          reviews={featuredReviews}
           showCTA={true}
         />
+
+        <section className="px-4 py-12 lg:py-16 border-t border-border/60" aria-labelledby="homepage-faq-heading">
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center mb-8">
+              <h2 id="homepage-faq-heading" className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
+                Frequently Asked <span className="text-primary">Questions</span>
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Quick answers on check-in timings, rooms, location, and direct booking at Hotel Excella, Vizag.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {homepageFaqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-xl border border-border bg-card p-5 text-left"
+                >
+                  <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="bg-card pt-8 pb-12 lg:pt-10 lg:pb-16">
           <div className="mx-auto max-w-4xl px-4 text-center">

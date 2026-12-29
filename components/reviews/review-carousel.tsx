@@ -1,9 +1,14 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react"
 import { ReviewCard } from "./review-card"
-import type { FeaturedReview } from "@/lib/reviews"
+import {
+  GOOGLE_LISTING_RATING,
+  GOOGLE_LISTING_REVIEW_COUNT,
+  type FeaturedReview,
+} from "@/lib/reviews"
+import { site } from "@/lib/seo/constants"
 
 interface ReviewCarouselProps {
   reviews: FeaturedReview[]
@@ -65,7 +70,9 @@ export function ReviewCarousel({
         <div className="text-center mb-8 sm:mb-10 space-y-2.5">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
-            <span>4.5 ★ Rated on Google · Verified Guest Stays</span>
+            <span>
+              {GOOGLE_LISTING_RATING} ★ on Google · {GOOGLE_LISTING_REVIEW_COUNT} Reviews
+            </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
             {title}
@@ -130,14 +137,23 @@ export function ReviewCarousel({
 
         {/* CTA */}
         {showCTA && (
-          <div className="text-center mt-8">
+          <div className="text-center mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="https://guest.hotelexcella.in/review?property=hotel-excella"
+              href={site.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold shadow-sm hover:bg-primary/90 transition-colors"
             >
-              Share or Read Guest Reviews
+              Read Reviews on Google
+              <ExternalLink className="h-4 w-4" />
+            </a>
+            <a
+              href="https://guest.hotelexcella.in/review?property=hotel-excella"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 border border-border bg-card text-foreground rounded-lg text-sm font-medium hover:border-primary/50 transition-colors"
+            >
+              Leave a Review
               <ChevronRight className="h-4 w-4" />
             </a>
           </div>

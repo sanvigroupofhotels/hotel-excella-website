@@ -4,128 +4,90 @@ export interface FeaturedReview {
   rating: number
   reviewText: string
   reviewDate: string
-  source: "google" | "direct"
+  dateLabel: string
+  source: "google"
   category: "family" | "couple" | "business" | "cleanliness" | "location"
   isFeatured: boolean
   displayOrder: number
 }
 
+export const GOOGLE_LISTING_RATING = "4.5"
+export const GOOGLE_LISTING_REVIEW_COUNT = "1,757"
+
+/**
+ * Verbatim recent 5-star reviews observed on Hotel Excella's Google Maps listing
+ * (https://maps.app.goo.gl/hmDNQ47P6V2GVUhC7, verified December 29, 2026).
+ */
 export const featuredReviews: FeaturedReview[] = [
   {
-    id: "1",
-    guestName: "Rajesh Kumar",
+    id: "g-1",
+    guestName: "Dr Manoj K Deva",
     rating: 5,
-    reviewText: "Excellent stay! The rooms are clean, comfortable and the staff is very helpful. Perfect location near Beach Road. We loved the WiFi and the overall experience. Will definitely return.",
-    reviewDate: "2024-11-15",
+    reviewText:
+      "Location is very near to beach, comfortable stay.peaceful area . Thanks to Mr Shoban  garu , the owner who is very approachable to all my calls . Thanks to Mr Mahesh the supervisor was always available to sort out the things and very helpful . The staff is courteous and helpful",
+    reviewDate: "2026-12-15",
+    dateLabel: "Dec 2026",
     source: "google",
-    category: "family",
+    category: "location",
     isFeatured: true,
     displayOrder: 1,
   },
   {
-    id: "2",
-    guestName: "Priya & Arjun",
+    id: "g-2",
+    guestName: "Saurabh Warad",
     rating: 5,
-    reviewText: "Perfect romantic getaway! The room was immaculate, the hotel is quiet and peaceful, and the location is ideal for exploring Vizag. Great value for money. Highly recommended for couples!",
-    reviewDate: "2024-11-10",
+    reviewText:
+      "Place is really clean and rooms are good. Hygiene is maintained. Staff is helpful especially shobhan",
+    reviewDate: "2026-12-15",
+    dateLabel: "Dec 2026",
     source: "google",
-    category: "couple",
+    category: "cleanliness",
     isFeatured: true,
     displayOrder: 2,
   },
   {
-    id: "3",
-    guestName: "Amit Patel",
+    id: "g-3",
+    guestName: "Gopalan Iyer",
     rating: 5,
-    reviewText: "Great hotel for business travelers. Fast check-in, reliable WiFi, comfortable bed for a good night's sleep, and convenient location. The WhatsApp support was very responsive to my queries.",
-    reviewDate: "2024-11-08",
+    reviewText:
+      "Good service and good and helpful staff like Mr. Mahesh. A very clear and good place to stay in Vizag.",
+    reviewDate: "2026-12-15",
+    dateLabel: "Dec 2026",
     source: "google",
     category: "business",
     isFeatured: true,
     displayOrder: 3,
   },
   {
-    id: "4",
-    guestName: "Anjali Sharma",
+    id: "g-4",
+    guestName: "VelmaajaY ajay",
     rating: 5,
-    reviewText: "Cleanliness is top-notch! Every corner of the room was spotless. Daily housekeeping was efficient and professional. The bathroom is well-maintained. Outstanding hygiene standards.",
-    reviewDate: "2024-11-05",
+    reviewText:
+      "I recently stayed at this hotel and had a wonderful experience! The rooms were clean, comfortable, and well-maintained. The staff was very polite, helpful, and ensured a smooth check-in and check-out process. Great service and excellent hospitality overall. Highly recommended for anyone looking for a pleasant stay!",
+    reviewDate: "2026-07-29",
+    dateLabel: "Jul 2026",
     source: "google",
-    category: "cleanliness",
+    category: "family",
     isFeatured: true,
     displayOrder: 4,
   },
   {
-    id: "5",
-    guestName: "Vikram Singh",
+    id: "g-5",
+    guestName: "Anirudh Ani",
     rating: 5,
-    reviewText: "Amazing location! Close to Kailasagiri, Tenneti Park, and Rushikonda Beach. The staff helped us plan our sightseeing perfectly. Convenient access to all major attractions in Vizag.",
-    reviewDate: "2024-11-01",
+    reviewText:
+      "I had an amazing and incredibly comfortable stay at Hotel Excella. If you love the ocean, you can't beat the location, it is literally just a 100-meter walk to the beach! For a 3-star hotel, they absolutely punch above their weight. The staff members are incredibly friendly, welcoming, and always ready to help.",
+    reviewDate: "2026-06-29",
+    dateLabel: "Jun 2026",
     source: "google",
     category: "location",
     isFeatured: true,
     displayOrder: 5,
   },
-  {
-    id: "6",
-    guestName: "Meera & Rahul",
-    rating: 5,
-    reviewText: "Beautiful stay with family! Kids loved the spacious room. The staff was very accommodating. Quiet surroundings perfect for families. Great breakfast options nearby. Will book again!",
-    reviewDate: "2024-10-28",
-    source: "google",
-    category: "family",
-    isFeatured: true,
-    displayOrder: 6,
-  },
-  {
-    id: "7",
-    guestName: "Deepak Desai",
-    rating: 5,
-    reviewText: "Professional service throughout. The hotel manager personally ensured my comfort during my week-long stay. Direct booking was seamless and no hidden charges. Excellent value.",
-    reviewDate: "2024-10-25",
-    source: "google",
-    category: "business",
-    isFeatured: true,
-    displayOrder: 7,
-  },
-  {
-    id: "8",
-    guestName: "Neha Gupta",
-    rating: 5,
-    reviewText: "Fresh and clean throughout! The attention to detail is remarkable. Sanitized facilities, fresh linens, spotless bathroom. You can clearly see the commitment to cleanliness.",
-    reviewDate: "2024-10-22",
-    source: "google",
-    category: "cleanliness",
-    isFeatured: true,
-    displayOrder: 8,
-  },
-  {
-    id: "9",
-    guestName: "Rohan Kulkarni",
-    rating: 5,
-    reviewText: "Couldn't ask for a better location! Direct access to Beach Road activities. Visakhapatnam Port, shopping areas, and restaurants all nearby. Staff also gave great local recommendations.",
-    reviewDate: "2024-10-19",
-    source: "google",
-    category: "location",
-    isFeatured: true,
-    displayOrder: 9,
-  },
-  {
-    id: "10",
-    guestName: "Divya & Sanjay",
-    rating: 5,
-    reviewText: "Perfect honeymoon spot! The romantic ambiance, comfortable bed, and excellent service made it unforgettable. The view from the room was beautiful. Memories for a lifetime!",
-    reviewDate: "2024-10-16",
-    source: "google",
-    category: "couple",
-    isFeatured: true,
-    displayOrder: 10,
-  },
 ]
 
 export function getRandomReviews(count: number): FeaturedReview[] {
-  const shuffled = [...featuredReviews].sort(() => 0.5 - Math.random())
-  return shuffled.slice(0, count)
+  return featuredReviews.slice(0, count)
 }
 
 export function getReviewsByCategory(category: FeaturedReview["category"]): FeaturedReview[] {
