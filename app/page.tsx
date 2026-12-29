@@ -121,7 +121,7 @@ export default function HomePage() {
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/35" />
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:py-20 lg:py-24">
@@ -167,7 +167,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-4">
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-4">
               {valueCards.map((card) => (
                 <div
                   key={card.title}
@@ -289,7 +289,7 @@ export default function HomePage() {
               Ready for a <span className="text-primary">Premium Stay</span> in Vizag?
             </h2>
             <p className="mt-4 text-pretty text-lg text-muted-foreground">
-              Book directly with us for the direct communication, faster confirmation support, and trusted assistance.
+              Book directly with us for direct communication, faster confirmation support, and trusted assistance.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link

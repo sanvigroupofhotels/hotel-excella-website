@@ -137,9 +137,14 @@ export default function AboutHotelExcellaPage() {
               cleanliness, local guidance and service response. In-house guests can use the simple review flow to share
               public Google reviews after a positive stay or private feedback when something needs attention.
             </p>
-            <Link className="mt-6 inline-flex rounded-full border border-primary px-6 py-3 font-semibold text-primary" href="/review">
+            <a
+              className="mt-6 inline-flex rounded-full border border-primary px-6 py-3 font-semibold text-primary"
+              href="https://guest.hotelexcella.in/review?property=hotel-excella"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Review Hotel Excella
-            </Link>
+            </a>
           </div>
         </section>
 

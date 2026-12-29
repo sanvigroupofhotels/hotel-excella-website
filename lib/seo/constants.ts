@@ -1,13 +1,13 @@
 export const site = {
   name: "Hotel Excella",
   url: "https://hotelexcella.in",
-  bookingUrl: "https://book.hotelexcella.in/whatsapp-booking",
+  bookingUrl: "https://book.hotelexcella.in/booknow",
   whatsappUrl:
     "https://wa.me/919985908131?text=Hello%20Hotel%20Excella%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability.",
   phonePrimary: "+91 9985908131",
   email: "hotelexcellavizag@gmail.com",
   address: {
-    street: "386 Revenue Employs Co-operative Society Colony, Vishalakshi Nagar",
+    street: "386 Revenue Employees Co-operative Society Colony, Vishalakshi Nagar",
     locality: "Visakhapatnam",
     region: "Andhra Pradesh",
     postalCode: "530043",
