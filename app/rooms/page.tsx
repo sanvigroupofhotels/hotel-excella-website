@@ -57,27 +57,31 @@ const includedAmenities = [
 
 const rooms = [
   {
-    name: "Queen Executive Room",
+    name: "Oak Room (Queen Executive)",
+    bookingParam: "Oak Room",
     slug: "oak-room",
+    specs: "180 sq. ft. · Queen Bed · Up to 3 Adults + 2 Children",
     description: "Comfortable queen bed room with a clean modern layout designed for couples, solo guests and families seeking a premium stay experience.",
     image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/room1-gwtPWoLoADzaldmYrRdj4539Sv4Zli.jpg",
     highlights: [
       { icon: Bed, label: "Queen Size Bed" },
-      { icon: Users, label: "Suitable for Families" },
-      { icon: Sparkles, label: "Elegant Interiors" },
+      { icon: Users, label: "Up to 3 Adults + 2 Children" },
+      { icon: Maximize, label: "180 sq. ft. Layout" },
       { icon: Wind, label: "Air Conditioned" },
-      { icon: Maximize, label: "Smart Comfort Layout" },
+      { icon: Sparkles, label: "Elegant Interiors" },
     ],
   },
   {
-    name: "King Executive Room",
-    slug: "mapple-room",
+    name: "Maple Room (King Executive)",
+    bookingParam: "Maple Room",
+    slug: "maple-room",
+    specs: "210 sq. ft. · King Bed · Up to 3 Adults + 2 Children",
     description: "Spacious king bed room offering elevated comfort, stylish interiors and a relaxing premium stay for couples, families and business travellers.",
     image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/room2-UfQMHpyryUBdNLST83IpWIvfh3PizR.jpg",
     highlights: [
       { icon: Bed, label: "King Size Bed" },
-      { icon: Maximize, label: "Spacious Layout" },
-      { icon: Sparkles, label: "Premium Comfort" },
+      { icon: Users, label: "Up to 3 Adults + 2 Children" },
+      { icon: Maximize, label: "210 sq. ft. Spacious Layout" },
       { icon: Wind, label: "Air Conditioned" },
       { icon: Home, label: "Modern Interiors" },
     ],
@@ -182,6 +186,9 @@ export default function RoomsPage() {
                     <h2 className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
                       {room.name}
                     </h2>
+                    <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                      {room.specs}
+                    </p>
                     <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
                       {room.description}
                     </p>
@@ -224,7 +231,7 @@ export default function RoomsPage() {
                         <ArrowRight className="h-5 w-5" />
                       </Link>
                       <a
-                        href="https://book.hotelexcella.in/booknow"
+                        href={`https://book.hotelexcella.in/booknow?room=${encodeURIComponent(room.bookingParam)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all duration-300 hover:scale-105"

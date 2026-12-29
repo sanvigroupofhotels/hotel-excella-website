@@ -46,10 +46,10 @@ export const roomSeoPages: RoomSeoPage[] = [
         ],
       },
       {
-        heading: "Oak Room vs Mapple Room comparison",
+        heading: "Oak Room vs Maple Room comparison",
         body: [
           "Choose the Oak Room when you want a queen-room style stay with practical comfort, easy booking and a room that supports solo travel, couple trips or small family visits. It is the better fit when your priority is clean accommodation, local convenience and sensible value.",
-          "Choose the Mapple Room when you prefer a king-room style or deluxe-room feel with a more spacious experience. Both rooms connect naturally to the Hotel Excella stay promise: comfortable rooms, direct booking support, WhatsApp assistance, nearby attractions and a value-luxury stay near Beach Road side routes.",
+          "Choose the Maple Room when you prefer a king-room style or deluxe-room feel with a more spacious experience. Both rooms connect naturally to the Hotel Excella stay promise: comfortable rooms, direct booking support, WhatsApp assistance, nearby attractions and a value-luxury stay near Beach Road side routes.",
         ],
       },
       {
@@ -71,67 +71,67 @@ export const roomSeoPages: RoomSeoPage[] = [
       { question: "Is the Oak Room a queen room in Vizag?", answer: "Yes. The Oak Room is positioned as a comfortable queen room option at Hotel Excella in Vizag." },
       { question: "Is the Oak Room suitable for families?", answer: "Yes. The Oak Room suits small families looking for a clean, comfortable stay near Kailasagiri and other Vizag attractions." },
       { question: "How far is Kailasagiri from Hotel Excella?", answer: "Kailasagiri is approximately 1.8 km from Hotel Excella, with a typical local drive time of 6–9 minutes." },
-      { question: "What is the difference between the Oak Room and Mapple Room?", answer: "The Oak Room is positioned for queen-room style practical comfort, while the Mapple Room is positioned for guests who prefer a more spacious king-room style stay." },
+      { question: "What is the difference between the Oak Room and Maple Room?", answer: "The Oak Room is positioned for queen-room style practical comfort, while the Maple Room is positioned for guests who prefer a more spacious king-room style stay." },
       { question: "Can I book the Oak Room directly?", answer: "Yes. Use the Book Now CTA or WhatsApp Hotel Excella to check Oak Room availability and pricing." },
       { question: "What attractions are near the Oak Room at Hotel Excella?", answer: "Nearby attractions include Tenneti Park, Kailasagiri, Indira Gandhi Zoological Park, YSR View Point, Rushikonda Beach and TTD Temple Rushikonda." },
     ],
   },
   {
-    slug: "mapple-room",
-    roomName: "Mapple Room",
+    slug: "maple-room",
+    roomName: "Maple Room",
     targetKeywords: ["King Room Vizag", "Deluxe Room Visakhapatnam", "Premium Room Near Beach Road"],
-    title: "Mapple Room at Hotel Excella",
-    metaTitle: "Mapple Room | King Room Vizag near Beach Road | Hotel Excella",
+    title: "Maple Room at Hotel Excella",
+    metaTitle: "Maple Room | King Room Vizag near Beach Road | Hotel Excella",
     description:
-      "Explore the Mapple Room at Hotel Excella, a premium king room in Vizag for guests seeking a deluxe room near Beach Road side attractions.",
+      "Explore the Maple Room at Hotel Excella, a premium king room in Vizag for guests seeking a deluxe room near Beach Road side attractions.",
     intro:
-      "The Mapple Room is crafted for guests who prefer a spacious king room in Vizag with premium comfort, quick access to Beach Road side attractions and a value-luxury stay experience.",
+      "The Maple Room is crafted for guests who prefer a spacious king room in Vizag with premium comfort, quick access to Beach Road side attractions and a value-luxury stay experience.",
     image:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/room2-UfQMHpyryUBdNLST83IpWIvfh3PizR.jpg",
     content: [
       {
-        heading: "Why choose the Mapple Room",
+        heading: "Why choose the Maple Room",
         body: [
-          "The Mapple Room at Hotel Excella is suited for travellers searching for a King Room Vizag or Deluxe Room Visakhapatnam option near the city's coastal attraction corridor. It provides a more spacious feel for couples, families and business travellers who want a polished stay without unnecessary claims. The room is ideal when you want premium comfort near Beach Road, focused on convenient Beach Road side access.",
-          "Hotel Excella's positioning helps Mapple Room guests move efficiently around Vizag. Tenneti Park is approximately 1.2 km away, Kailasagiri is approximately 1.8 km away, Indira Gandhi Zoological Park is approximately 2.4 km away, YSR View Point is approximately 3.0 km away, Rushikonda Beach is approximately 6.5 km away, and TTD Temple Rushikonda is approximately 7.2 km away.",
+          "The Maple Room at Hotel Excella is suited for travellers searching for a King Room Vizag or Deluxe Room Visakhapatnam option near the city's coastal attraction corridor. It provides a more spacious feel for couples, families and business travellers who want a polished stay without unnecessary claims. The room is ideal when you want premium comfort near Beach Road, focused on convenient Beach Road side access.",
+          "Hotel Excella's positioning helps Maple Room guests move efficiently around Vizag. Tenneti Park is approximately 1.2 km away, Kailasagiri is approximately 1.8 km away, Indira Gandhi Zoological Park is approximately 2.4 km away, YSR View Point is approximately 3.0 km away, Rushikonda Beach is approximately 6.5 km away, and TTD Temple Rushikonda is approximately 7.2 km away.",
         ],
       },
       {
         heading: "Room features and deluxe amenities",
         body: [
-          `Guests booking the Mapple Room can expect helpful amenities including ${amenityList}. The room supports guests who want clean interiors, comfortable bedding, convenient connectivity and reliable service. It is also a strong option for business travellers who need WiFi and fast check-in while staying close to the Beach Road side of Vizag.`,
-          "For couples, the Mapple Room offers a calm and comfortable base for coastal drives, temple visits and relaxed sightseeing. For families, it keeps popular parks, viewpoints and the zoo within practical driving distance. For work trips, it offers a better balance between accessibility and rest than a crowded tourist-only location.",
+          `Guests booking the Maple Room can expect helpful amenities including ${amenityList}. The room supports guests who want clean interiors, comfortable bedding, convenient connectivity and reliable service. It is also a strong option for business travellers who need WiFi and fast check-in while staying close to the Beach Road side of Vizag.`,
+          "For couples, the Maple Room offers a calm and comfortable base for coastal drives, temple visits and relaxed sightseeing. For families, it keeps popular parks, viewpoints and the zoo within practical driving distance. For work trips, it offers a better balance between accessibility and rest than a crowded tourist-only location.",
         ],
       },
       {
-        heading: "Mapple Room vs Oak Room comparison",
+        heading: "Maple Room vs Oak Room comparison",
         body: [
-          "Choose the Mapple Room when you want a king-room style or deluxe-room feel with a stronger sense of space and premium comfort. It is especially suitable for couples, families and business travellers who want a polished room near Beach Road side routes.",
+          "Choose the Maple Room when you want a king-room style or deluxe-room feel with a stronger sense of space and premium comfort. It is especially suitable for couples, families and business travellers who want a polished room near Beach Road side routes.",
           "Choose the Oak Room when you prefer queen-room style practicality with compact comfort and sensible value. Both rooms include the Hotel Excella advantages guests care about: clean accommodation, direct booking, WhatsApp support, nearby attractions, amenities, gallery, location and contact information.",
         ],
       },
       {
-        heading: "Nearby attractions from the Mapple Room",
+        heading: "Nearby attractions from the Maple Room",
         body: [
           `Nearby places include ${attractionList}. Guests can plan Tenneti Park and Kailasagiri as a short local outing, add YSR View Point for a scenic drive, or reserve Rushikonda Beach and TTD Temple Rushikonda for a half-day coastal route.`,
-          "The Mapple Room supports flexible itineraries. It works for a one-night business trip, a family weekend, a couple-friendly coastal stay or a tourist plan that combines beaches, viewpoints and parks without changing hotels.",
+          "The Maple Room supports flexible itineraries. It works for a one-night business trip, a family weekend, a couple-friendly coastal stay or a tourist plan that combines beaches, viewpoints and parks without changing hotels.",
         ],
       },
       {
         heading: "Direct booking and WhatsApp CTA",
         body: [
-          "Book the Mapple Room directly to confirm availability, current pricing and suitability for your stay. Direct communication helps guests decide between the Oak Room and Mapple Room before arrival and keeps check-in questions clear.",
-          "Use the Book Now CTA or WhatsApp Hotel Excella for Mapple Room availability. Guests can also review the rooms hub, amenities, gallery, location, contact page, dining options, attractions hub and why book direct page before confirming the stay.",
+          "Book the Maple Room directly to confirm availability, current pricing and suitability for your stay. Direct communication helps guests decide between the Oak Room and Maple Room before arrival and keeps check-in questions clear.",
+          "Use the Book Now CTA or WhatsApp Hotel Excella for Maple Room availability. Guests can also review the rooms hub, amenities, gallery, location, contact page, dining options, attractions hub and why book direct page before confirming the stay.",
         ],
       },
     ],
     faqs: [
-      { question: "Is the Mapple Room a king room in Vizag?", answer: "Yes. The Mapple Room is positioned as a king room option at Hotel Excella with premium comfort." },
-      { question: "Is the Mapple Room near Beach Road?", answer: "Hotel Excella offers convenient access to the Beach Road side of Vizag and nearby attractions such as Tenneti Park and Kailasagiri." },
-      { question: "Is the Mapple Room suitable for business travellers?", answer: "Yes. The Mapple Room is business traveller friendly with WiFi, fast check-in and a comfortable stay environment." },
-      { question: "What is the difference between the Mapple Room and Oak Room?", answer: "The Mapple Room is positioned for king-room style premium comfort, while the Oak Room is positioned for queen-room style practical comfort and value." },
-      { question: "How can I check Mapple Room availability?", answer: "Use the Book Now CTA or WhatsApp Hotel Excella to check current Mapple Room availability and pricing." },
-      { question: "What attractions are near the Mapple Room at Hotel Excella?", answer: "Nearby attractions include Tenneti Park, Kailasagiri, Indira Gandhi Zoological Park, YSR View Point, Rushikonda Beach and TTD Temple Rushikonda." },
+      { question: "Is the Maple Room a king room in Vizag?", answer: "Yes. The Maple Room is positioned as a king room option at Hotel Excella with premium comfort." },
+      { question: "Is the Maple Room near Beach Road?", answer: "Hotel Excella offers convenient access to the Beach Road side of Vizag and nearby attractions such as Tenneti Park and Kailasagiri." },
+      { question: "Is the Maple Room suitable for business travellers?", answer: "Yes. The Maple Room is business traveller friendly with WiFi, fast check-in and a comfortable stay environment." },
+      { question: "What is the difference between the Maple Room and Oak Room?", answer: "The Maple Room is positioned for king-room style premium comfort, while the Oak Room is positioned for queen-room style practical comfort and value." },
+      { question: "How can I check Maple Room availability?", answer: "Use the Book Now CTA or WhatsApp Hotel Excella to check current Maple Room availability and pricing." },
+      { question: "What attractions are near the Maple Room at Hotel Excella?", answer: "Nearby attractions include Tenneti Park, Kailasagiri, Indira Gandhi Zoological Park, YSR View Point, Rushikonda Beach and TTD Temple Rushikonda." },
     ],
   },
 ]

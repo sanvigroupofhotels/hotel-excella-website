@@ -21,6 +21,11 @@ const nextConfig = {
         permanent: false,
       },
       {
+        source: "/rooms/mapple-room",
+        destination: "/rooms/maple-room",
+        permanent: true,
+      },
+      {
         source: "/rooms/maple-room",
         destination: "/rooms/mapple-room",
         permanent: true,

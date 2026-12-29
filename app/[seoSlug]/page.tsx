@@ -145,8 +145,8 @@ export default async function SeoLandingPage({ params }: Props) {
                   <Link className="text-primary hover:underline" href="/rooms/oak-room">
                     Oak Room SEO guide
                   </Link>
-                  <Link className="text-primary hover:underline" href="/rooms/mapple-room">
-                    Mapple Room SEO guide
+                  <Link className="text-primary hover:underline" href="/rooms/maple-room">
+                    Maple Room SEO guide
                   </Link>
                   <Link className="text-primary hover:underline" href="/about-hotel-excella">
                     About Hotel Excella

@@ -20,7 +20,7 @@ export type SeoLandingPage = {
 
 const byName = Object.fromEntries(attractions.map((item) => [item.name, item]))
 const attractionSummary = attractions.map((item) => `${item.name} (${item.distance}, ${item.driveTime})`).join(", ")
-const roomLinks = "Choose the Oak Room for a queen-room style stay or the Mapple Room for a king-room style stay. Both room pages connect guests back to booking, WhatsApp, amenities, gallery, location and the attractions hub."
+const roomLinks = "Choose the Oak Room for a queen-room style stay or the Maple Room for a king-room style stay. Both room pages connect guests back to booking, WhatsApp, amenities, gallery, location and the attractions hub."
 const brandAddress = `${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}`
 
 function baseFaqs(keyword: string, audience: string): Faq[] {
@@ -35,7 +35,7 @@ function baseFaqs(keyword: string, audience: string): Faq[] {
     },
     {
       question: "What rooms can I compare before booking?",
-      answer: "Guests can compare the Oak Room and Mapple Room. The Oak Room suits compact queen-room comfort, while the Mapple Room is positioned for guests who prefer a more spacious king-room style stay.",
+      answer: "Guests can compare the Oak Room and Maple Room. The Oak Room suits compact queen-room comfort, while the Maple Room is positioned for guests who prefer a more spacious king-room style stay.",
     },
     {
       question: "What amenities are available at Hotel Excella?",
@@ -72,7 +72,7 @@ function coreSections(keyword: string, audience: string, localAngle: string, loc
       heading: "Room features and room comparison",
       body: [
         `Hotel Excella currently highlights two guest-focused room options for local SEO travellers. The Oak Room is positioned as a comfortable queen-room style option for solo travellers, couples and small families who want a clean, practical room near Kailasagiri, Tenneti Park and the Beach Road side of Vizag. It is a good fit when your priority is a relaxed base with essential comfort.`,
-        `The Mapple Room is positioned for guests who prefer a king-room style or deluxe-room feel in Visakhapatnam. It works well for couples, families and business travellers who want a more spacious experience while staying close to major attraction corridors. ${roomLinks}`,
+        `The Maple Room is positioned for guests who prefer a king-room style or deluxe-room feel in Visakhapatnam. It works well for couples, families and business travellers who want a more spacious experience while staying close to major attraction corridors. ${roomLinks}`,
       ],
     },
     {
@@ -92,7 +92,7 @@ function coreSections(keyword: string, audience: string, localAngle: string, loc
     {
       heading: "Direct booking benefits and CTA",
       body: [
-        `Booking direct helps guests keep communication clear. You can confirm room availability, ask whether the Oak Room or Mapple Room better matches your stay, discuss arrival timing and avoid confusion before check-in. Direct booking also keeps the hotel team involved early, which is helpful for families, couples, business guests and visitors with a tight local schedule.`,
+        `Booking direct helps guests keep communication clear. You can confirm room availability, ask whether the Oak Room or Maple Room better matches your stay, discuss arrival timing and avoid confusion before check-in. Direct booking also keeps the hotel team involved early, which is helpful for families, couples, business guests and visitors with a tight local schedule.`,
         `To plan your stay, use the Book Now CTA, contact Hotel Excella at ${site.phonePrimary}, email ${site.email}, or send a WhatsApp enquiry. Before booking, explore the rooms page, amenities, gallery, location, contact page, about page, why book direct guide, dining options and attractions hub for a complete picture of the Hotel Excella experience.`,
       ],
     },
