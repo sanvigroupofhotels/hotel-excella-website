@@ -9,18 +9,18 @@ import logoImage from "@/app/orderfood/images/logotransparent.png"
 const mainNavigation = [
   { name: "Home", href: "/" },
   { name: "Rooms", href: "/rooms" },
-  { name: "Gallery", href: "/gallery" },
   { name: "Amenities", href: "/amenities" },
   { name: "Location", href: "/location" },
-  { name: "Attractions", href: "/attractions" },
   { name: "Contact", href: "/contact" },
-  { name: "Review Us", href: "/review" },
   { name: "Guest Portal", href: "/guest" },
 ]
 
 const moreNavigation = [
+  { name: "Gallery", href: "/gallery" },
+  { name: "Attractions", href: "/attractions" },
   { name: "About Hotel Excella", href: "/about-hotel-excella" },
   { name: "Why Book Direct", href: "/why-book-direct" },
+  { name: "Review Us", href: "https://guest.hotelexcella.in/review?property=hotel-excella", external: true },
   { name: "Privacy Policy", href: "/privacy-policy" },
   { name: "Terms & Conditions", href: "/terms-conditions" },
 ]
@@ -83,15 +83,27 @@ export function Header() {
             </button>
             <div className="absolute right-0 top-full hidden pt-2 group-hover:block z-50">
               <div className="rounded-lg bg-background border border-border shadow-lg overflow-hidden min-w-max">
-                {moreNavigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
+                {moreNavigation.map((item) =>
+                  "external" in item && item.external ? (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+                    >
+                      {item.name}
+                    </Link>
+                  ),
+                )}
               </div>
             </div>
           </div>
@@ -104,7 +116,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90"
           >
-            Instant Booking
+            Book Now
           </a>
         </div>
         </nav>
@@ -125,7 +137,11 @@ export function Header() {
             <div className="flex items-center justify-between">
               <Link href="/" className="-m-1.5 p-1.5" onClick={() => setMobileMenuOpen(false)}>
                 <span className="sr-only">Hotel Excella</span>
-                <Image src={logoImage} alt="Hotel Excella Logo" width={100} height={50} className="h-10 w-auto" />
+                {mobileMenuOpen ? (
+                  <Image src={logoImage} alt="Hotel Excella Logo" width={100} height={50} className="h-10 w-auto" />
+                ) : (
+                  <span className="inline-block h-10 w-20" aria-hidden="true" />
+                )}
               </Link>
               <button
                 type="button"
@@ -155,16 +171,29 @@ export function Header() {
                 {/* More Section on Mobile */}
                 <div className="space-y-2 py-6">
                   <p className="text-sm font-semibold text-primary uppercase tracking-wider px-3">More</p>
-                  {moreNavigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {moreNavigation.map((item) =>
+                    "external" in item && item.external ? (
+                      <a
+                        key={item.name}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="-mx-3 block rounded-lg px-3 py-2 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                      >
+                        {item.name}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="-mx-3 block rounded-lg px-3 py-2 text-base text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                      >
+                        {item.name}
+                      </Link>
+                    ),
+                  )}
                 </div>
 
                 <div className="space-y-4 py-6">
@@ -181,7 +210,7 @@ export function Header() {
                     rel="noopener noreferrer"
                     className="block w-full rounded-lg bg-primary px-4 py-3 text-center text-base font-semibold text-primary-foreground shadow-sm"
                   >
-                    Instant Booking
+                    Book Now
                   </a>
                 </div>
               </div>

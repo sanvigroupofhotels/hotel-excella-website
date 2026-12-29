@@ -56,7 +56,8 @@ export default function GuestPortalClient() {
         icon: Star,
         title: "Review Us",
         description: "Share your experience and support our team",
-        href: "/review",
+        href: "https://guest.hotelexcella.in/review?property=hotel-excella",
+        external: true,
       },
       {
         icon: Wifi,
@@ -144,9 +145,14 @@ export default function GuestPortalClient() {
             </button>
           </div>
           <nav className="space-y-2">
-            <Link href="/review" className="block rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/90">
+            <a
+              href="https://guest.hotelexcella.in/review?property=hotel-excella"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block rounded-lg border border-white/10 px-3 py-2 text-sm font-medium text-white/90"
+            >
               Review Us
-            </Link>
+            </a>
             <a
               href="https://guest.hotelexcella.in/order-food?property=hotel-excella"
               target="_blank"
@@ -164,7 +170,7 @@ export default function GuestPortalClient() {
               rel="noopener noreferrer"
               className="block rounded-lg border border-[#d4ad5a]/40 px-3 py-2 text-sm font-semibold text-[#d4ad5a]"
             >
-              Instant Booking
+              Book Now
             </a>
             <button
               type="button"
@@ -334,7 +340,14 @@ export default function GuestPortalClient() {
                 <p className="text-xs uppercase tracking-[0.16em] text-[#d7bf8a]">Quick Links</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-white/80 marker:text-[#d7bf8a]">
                   <li>
-                    <Link href="/review" className="hover:text-[#d7b35f]">Review Us</Link>
+                    <a
+                      href="https://guest.hotelexcella.in/review?property=hotel-excella"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#d7b35f]"
+                    >
+                      Review Us
+                    </a>
                   </li>
                   <li>
                     <a
@@ -348,13 +361,15 @@ export default function GuestPortalClient() {
                   </li>
                   <li>
                     <a href="https://book.hotelexcella.in/booknow" target="_blank" rel="noopener noreferrer" className="hover:text-[#d7b35f]">
-                      Instant Booking
+                      Book Now
                     </a>
                   </li>
                 </ul>
               </div>
 
-              <p className="mt-5 text-center text-[11px] text-white/55">2022 Hotel Excella - All rights reserved.</p>
+              <p className="mt-5 text-center text-[11px] text-white/55">
+                © {new Date().getFullYear()} Hotel Excella - All rights reserved.
+              </p>
             </div>
           </section>
         </div>

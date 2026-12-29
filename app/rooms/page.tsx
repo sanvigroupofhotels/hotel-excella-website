@@ -142,13 +142,13 @@ export default function RoomsPage() {
             <p className="text-center text-sm font-medium text-primary mb-4 uppercase tracking-wider">
               Included with Every Room
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-6 lg:gap-12">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-4 sm:gap-6 lg:gap-12">
               {includedAmenities.map((amenity) => (
                 <div
                   key={amenity.label}
                   className="flex items-center gap-2 text-foreground"
                 >
-                  <amenity.icon className="h-5 w-5 text-primary" />
+                  <amenity.icon className="h-5 w-5 text-primary shrink-0" />
                   <span className="text-sm font-medium">{amenity.label}</span>
                 </div>
               ))}
@@ -263,7 +263,7 @@ export default function RoomsPage() {
                 href="/prebook"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-8 py-4 text-lg font-semibold text-primary hover:bg-primary/10 transition-all duration-300"
               >
-                Check Availability
+                Enquiry
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>

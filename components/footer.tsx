@@ -2,6 +2,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { MapPin, Phone, Mail, Instagram, Linkedin, Facebook } from "lucide-react"
 import { site } from "@/lib/seo/constants"
+import logoImage from "@/app/orderfood/images/logotransparent.png"
 
 
 const locationHubLinks = [
@@ -26,8 +27,8 @@ const attractionHubLinks = [
 
 const roomHubLinks = [
   { name: "Rooms", href: "/rooms" },
-  { name: "Oak Room", href: "/rooms/oak-room" },
-  { name: "Mapple Room", href: "/rooms/mapple-room" },
+  { name: "Oak Room (Queen Executive)", href: "/rooms/oak-room" },
+  { name: "Maple Room (King Executive)", href: "/rooms/mapple-room" },
 ]
 
 const hotelGuideLinks = [
@@ -47,7 +48,7 @@ const mainNavigation = [
   { name: "Location", href: "/location" },
   { name: "Attractions", href: "/attractions" },
   { name: "Contact", href: "/contact" },
-  { name: "Review Us", href: "/review" },
+  { name: "Review Us", href: "https://guest.hotelexcella.in/review?property=hotel-excella", external: true },
   { name: "Guest Portal", href: "/guest" },
 ]
 
@@ -65,13 +66,13 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/">
+            <Link href="/" className="inline-block rounded-lg bg-white/95 px-2.5 py-1.5 shadow-xs">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-qq8Cvn8rVABsuUvFcXt0Nc1n64vZlL.png"
+                src={logoImage}
                 alt="Hotel Excella Logo"
                 width={140}
                 height={70}
-                className="h-16 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
@@ -114,12 +115,23 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               {mainNavigation.map((item) => (
                 <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {item.name}
-                  </Link>
+                  {"external" in item && item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {item.name}
+                    </Link>
+                  )}
                 </li>
               ))}
               {moreNavigation.map((item) => (
@@ -172,7 +184,7 @@ export function Footer() {
               >
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
                 <span>
-                  386 Revenue Employs Co-operative Society Colony,
+                  386 Revenue Employees Co-operative Society Colony,
                   <br />
                   Vishalakshi Nagar,
                   <br />
@@ -196,7 +208,7 @@ export function Footer() {
 
         <div className="mt-12 border-t border-border pt-8">
           <p className="text-center text-xs text-muted-foreground">
-            2022 Hotel Excella - All rights reserved.
+            © {new Date().getFullYear()} Hotel Excella - All rights reserved.
           </p>
         </div>
       </div>

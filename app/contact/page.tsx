@@ -209,7 +209,7 @@ export default function ContactPage() {
                 <address className="mt-6 text-lg text-muted-foreground not-italic leading-relaxed">
                   <span className="font-semibold text-foreground">Hotel Excella</span>
                   <br />
-                  386 Revenue Employs Co-operative Society Colony,
+                  386 Revenue Employees Co-operative Society Colony,
                   <br />
                   Vishalakshi Nagar,
                   <br />
@@ -248,9 +248,9 @@ export default function ContactPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                         <social.icon className="h-6 w-6" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="font-semibold text-foreground">{social.name}</div>
-                        <div className="text-sm text-muted-foreground">{social.handle}</div>
+                        <div className="text-sm text-muted-foreground truncate">{social.handle}</div>
                       </div>
                       <ExternalLink className="h-4 w-4 ml-auto text-muted-foreground group-hover:text-primary transition-colors" />
                     </a>
