@@ -56,7 +56,7 @@ export function hotelSchema() {
     priceRange: "₹₹",
     checkinTime: "13:00:00+05:30",
     checkoutTime: "11:00:00+05:30",
-    hasMap: site.googleReviewsUrl,
+    hasMap: site.mapsUrl,
     address: postalAddress,
     geo,
     sameAs: site.sameAs,
