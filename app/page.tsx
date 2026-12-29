@@ -134,10 +134,19 @@ export default function HomePage() {
                 Premium comfort in the heart of Vizag with elegant rooms, warm service, and a seamless booking experience.
               </p>
 
-              <div className="mt-8 flex items-center">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-lg shadow-black/25 transition-all duration-300 hover:bg-primary/90"
+                >
+                  <Calendar className="h-4 w-4" />
+                  Book Now
+                </a>
                 <Link
                   href="/prebook"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-secondary px-6 py-3 text-base font-semibold text-secondary-foreground shadow-lg shadow-black/20 transition-all duration-300 hover:bg-primary/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-secondary/90 px-6 py-3 text-base font-semibold text-secondary-foreground shadow-lg shadow-black/20 transition-all duration-300 hover:bg-primary/15"
                 >
                   <ClipboardCheck className="h-4 w-4" />
                   Enquiry
@@ -218,13 +227,15 @@ export default function HomePage() {
                         View Room
                         <ArrowRight className="h-4 w-4" />
                       </Link>
-                      <Link
-                        href="/prebook"
-                        className="inline-flex items-center gap-2 rounded-lg border border-primary bg-secondary px-6 py-3 text-sm font-semibold text-secondary-foreground transition-all duration-300 hover:bg-primary/10"
+                      <a
+                        href={bookingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90"
                       >
-                        <ClipboardCheck className="h-4 w-4" />
-                        Enquiry
-                      </Link>
+                        <Calendar className="h-4 w-4" />
+                        Book Now
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -295,7 +306,7 @@ export default function HomePage() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-8 py-4 text-lg font-semibold text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 sm:w-auto"
               >
                 <Calendar className="h-5 w-5" />
-                Instant Booking
+                Book Now
               </a>
               <a
                 href="https://wa.me/919985908131"
