@@ -75,6 +75,7 @@ export function hotelSchema() {
     containsPlace: [
       {
         "@type": "HotelRoom",
+        "@id": `${site.url}/rooms/oak-room#room`,
         name: "Oak Room (Queen Executive)",
         url: `${site.url}/rooms/oak-room`,
         floorSize: { "@type": "QuantitativeValue", value: 180, unitCode: "FTK" },
@@ -83,6 +84,7 @@ export function hotelSchema() {
       },
       {
         "@type": "HotelRoom",
+        "@id": `${site.url}/rooms/maple-room#room`,
         name: "Maple Room (King Executive)",
         url: `${site.url}/rooms/maple-room`,
         floorSize: { "@type": "QuantitativeValue", value: 210, unitCode: "FTK" },

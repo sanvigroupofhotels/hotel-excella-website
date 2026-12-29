@@ -6,7 +6,7 @@ import { StickyCTA } from "@/components/sticky-cta"
 import { HeroBookingBar } from "@/components/hero-booking-bar"
 import { ReviewCarousel } from "@/components/reviews/review-carousel"
 import { JsonLd } from "@/components/seo/json-ld"
-import { faqSchema, hotelSchema, localBusinessSchema, organizationSchema } from "@/lib/seo/schema"
+import { faqSchema, hotelSchema, organizationSchema } from "@/lib/seo/schema"
 import { featuredReviews } from "@/lib/reviews"
 import { motion } from "framer-motion"
 import {
@@ -164,7 +164,7 @@ const homepageFaqs = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
-      <JsonLd data={[organizationSchema(), hotelSchema(), localBusinessSchema(), faqSchema(homepageFaqs)]} />
+      <JsonLd data={[organizationSchema(), hotelSchema(), faqSchema(homepageFaqs)]} />
       <Header />
 
       <main>

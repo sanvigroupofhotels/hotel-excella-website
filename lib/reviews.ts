@@ -3,7 +3,7 @@ export interface FeaturedReview {
   guestName: string
   rating: number
   reviewText: string
-  reviewDate: string
+  observedRelativeAge: string
   dateLabel: string
   source: "google"
   category: "family" | "couple" | "business" | "cleanliness" | "location"
@@ -25,7 +25,7 @@ export const featuredReviews: FeaturedReview[] = [
     rating: 5,
     reviewText:
       "Location is very near to beach, comfortable stay.peaceful area . Thanks to Mr Shoban  garu , the owner who is very approachable to all my calls . Thanks to Mr Mahesh the supervisor was always available to sort out the things and very helpful . The staff is courteous and helpful",
-    reviewDate: "2026-12-15",
+    observedRelativeAge: "2 weeks ago",
     dateLabel: "Dec 2026",
     source: "google",
     category: "location",
@@ -38,7 +38,7 @@ export const featuredReviews: FeaturedReview[] = [
     rating: 5,
     reviewText:
       "Place is really clean and rooms are good. Hygiene is maintained. Staff is helpful especially shobhan",
-    reviewDate: "2026-12-15",
+    observedRelativeAge: "2 weeks ago",
     dateLabel: "Dec 2026",
     source: "google",
     category: "cleanliness",
@@ -51,7 +51,7 @@ export const featuredReviews: FeaturedReview[] = [
     rating: 5,
     reviewText:
       "Good service and good and helpful staff like Mr. Mahesh. A very clear and good place to stay in Vizag.",
-    reviewDate: "2026-12-15",
+    observedRelativeAge: "2 weeks ago",
     dateLabel: "Dec 2026",
     source: "google",
     category: "business",
@@ -64,7 +64,7 @@ export const featuredReviews: FeaturedReview[] = [
     rating: 5,
     reviewText:
       "I recently stayed at this hotel and had a wonderful experience! The rooms were clean, comfortable, and well-maintained. The staff was very polite, helpful, and ensured a smooth check-in and check-out process. Great service and excellent hospitality overall. Highly recommended for anyone looking for a pleasant stay!",
-    reviewDate: "2026-07-29",
+    observedRelativeAge: "5 months ago",
     dateLabel: "Jul 2026",
     source: "google",
     category: "family",
@@ -77,7 +77,7 @@ export const featuredReviews: FeaturedReview[] = [
     rating: 5,
     reviewText:
       "I had an amazing and incredibly comfortable stay at Hotel Excella. If you love the ocean, you can't beat the location, it is literally just a 100-meter walk to the beach! For a 3-star hotel, they absolutely punch above their weight. The staff members are incredibly friendly, welcoming, and always ready to help.",
-    reviewDate: "2026-06-29",
+    observedRelativeAge: "6 months ago",
     dateLabel: "Jun 2026",
     source: "google",
     category: "location",
