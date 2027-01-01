@@ -350,30 +350,6 @@ export default function HomePage() {
           showCTA={true}
         />
 
-        <section className="px-4 py-12 lg:py-16 border-t border-border/60" aria-labelledby="homepage-faq-heading">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-8">
-              <h2 id="homepage-faq-heading" className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
-                Frequently Asked <span className="text-primary">Questions</span>
-              </h2>
-              <p className="mt-3 text-base text-muted-foreground">
-                Quick answers on check-in timings, rooms, location, and direct booking at Hotel Excella, Vizag.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {homepageFaqs.map((faq) => (
-                <div
-                  key={faq.question}
-                  className="rounded-xl border border-border bg-card p-5 text-center"
-                >
-                  <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="bg-card pt-8 pb-12 lg:pt-10 lg:pb-16">
           <div className="mx-auto max-w-4xl px-4 text-center">
             <h2 className="text-balance font-serif text-3xl font-bold text-foreground lg:text-4xl">
@@ -408,6 +384,30 @@ export default function HomePage() {
                 <MessageCircle className="h-5 w-5" />
                 WhatsApp
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-12 lg:py-16 border-t border-border/60" aria-labelledby="homepage-faq-heading">
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center mb-8">
+              <h2 id="homepage-faq-heading" className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
+                Frequently Asked <span className="text-primary">Questions</span>
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Quick answers on check-in timings, rooms, location, and direct booking at Hotel Excella, Vizag.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {homepageFaqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-xl border border-border bg-card p-5 text-center"
+                >
+                  <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
