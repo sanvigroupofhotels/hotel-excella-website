@@ -7,7 +7,7 @@ import { HeroBookingBar } from "@/components/hero-booking-bar"
 import { ReviewCarousel } from "@/components/reviews/review-carousel"
 import { JsonLd } from "@/components/seo/json-ld"
 import { faqSchema, hotelSchema, organizationSchema } from "@/lib/seo/schema"
-import { featuredReviews } from "@/lib/reviews"
+import { featuredReviews, GOOGLE_LISTING_RATING, GOOGLE_LISTING_REVIEW_COUNT } from "@/lib/reviews"
 import { motion } from "framer-motion"
 import {
   MapPin,
@@ -21,6 +21,7 @@ import {
   MessageCircle,
   ArrowRight,
   ClipboardCheck,
+  Star,
 } from "lucide-react"
 
 const bookingUrl = "https://book.hotelexcella.in/booknow"
@@ -182,17 +183,23 @@ export default function HomePage() {
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#f2d28f]">
-                Premium Boutique Stay
-              </p>
-              <h1 className="mt-3 font-serif text-[2.05rem] leading-[1.08] font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-[2.7rem] lg:text-[3.35rem]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#f2d28f]/35 bg-black/55 px-3.5 py-1 text-[11px] sm:text-xs font-medium text-[#f2d28f] backdrop-blur-sm">
+                <Star className="h-3.5 w-3.5 fill-[#f2d28f] text-[#f2d28f] shrink-0" />
+                <span className="sm:hidden">
+                  {GOOGLE_LISTING_RATING} ★ Google · {GOOGLE_LISTING_REVIEW_COUNT} Reviews · 100m to Beach Rd
+                </span>
+                <span className="hidden sm:inline">
+                  {GOOGLE_LISTING_RATING} ★ on Google · {GOOGLE_LISTING_REVIEW_COUNT} Reviews · 100m to Vizag Beach Road
+                </span>
+              </div>
+              <h1 className="mt-3.5 font-serif text-[2.05rem] leading-[1.08] font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-[2.7rem] lg:text-[3.35rem]">
                 Welcome to <span className="text-[#f2d28f]">Hotel Excella</span>
               </h1>
               <p className="mx-auto mt-3.5 max-w-2xl text-[0.95rem] leading-relaxed text-white/90 sm:mt-4 sm:text-[1.1rem]">
-                Premium comfort in the heart of Vizag with elegant rooms, warm service, and a seamless booking experience.
+                Boutique coastal comfort in Vishalakshi Nagar, Vizag — compare our Oak &amp; Maple rooms and book direct for instant confirmation.
               </p>
 
-              <div className="mx-auto mt-6 w-full max-w-2xl">
+              <div className="mx-auto mt-6 w-full max-w-3xl">
                 <HeroBookingBar showHeroActions />
               </div>
             </div>
