@@ -181,21 +181,21 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
-            <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:max-w-3xl lg:text-left">
+            <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#f2d28f]">
                 Premium Boutique Stay
               </p>
               <h1 className="mt-3 font-serif text-[2.05rem] leading-[1.08] font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-[2.7rem] lg:text-[3.35rem]">
                 Welcome to <span className="text-[#f2d28f]">Hotel Excella</span>
               </h1>
-              <p className="mx-auto mt-3.5 max-w-xl text-[0.95rem] leading-relaxed text-white/90 sm:mt-4 sm:text-[1.1rem] lg:mx-0 lg:max-w-2xl">
+              <p className="mx-auto mt-3.5 max-w-2xl text-[0.95rem] leading-relaxed text-white/90 sm:mt-4 sm:text-[1.1rem]">
                 Premium comfort in the heart of Vizag with elegant rooms, warm service, and a seamless booking experience.
               </p>
 
-              <div className="mx-auto mt-6 w-full max-w-2xl lg:mx-0">
+              <div className="mx-auto mt-6 w-full max-w-2xl">
                 <HeroBookingBar />
 
-                <div className="mt-3.5 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
+                <div className="mt-3.5 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
                   <a
                     href={bookingUrl}
                     target="_blank"
@@ -270,13 +270,13 @@ export default function HomePage() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={room.image} alt={room.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
-                  <div className="p-6">
+                  <div className="p-6 text-center">
                     <h3 className="font-serif text-2xl font-bold text-foreground">{room.name}</h3>
                     <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                       {room.specs}
                     </p>
                     <p className="mt-2 text-muted-foreground">{room.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap justify-center gap-2">
                       {room.highlights.map((highlight) => (
                         <span
                           key={highlight}
@@ -286,7 +286,7 @@ export default function HomePage() {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-6 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                    <div className="mt-6 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center">
                       <Link
                         href={`/rooms/${room.slug}`}
                         className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-all duration-300 hover:bg-primary/10 sm:w-auto"
@@ -364,7 +364,7 @@ export default function HomePage() {
               {homepageFaqs.map((faq) => (
                 <div
                   key={faq.question}
-                  className="rounded-xl border border-border bg-card p-5 text-left"
+                  className="rounded-xl border border-border bg-card p-5 text-center"
                 >
                   <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
