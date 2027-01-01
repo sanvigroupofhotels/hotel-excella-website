@@ -32,6 +32,9 @@ export function NewYearGreeting() {
   const [reducedMotion, setReducedMotion] = useState(false)
   const [paused, setPaused] = useState(false)
   const closeTimerRef = useRef<number | null>(null)
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null)
+  const continueBtnRef = useRef<HTMLButtonElement | null>(null)
+  const previousFocusRef = useRef<HTMLElement | null>(null)
 
   const dismiss = useCallback(() => {
     setExiting(true)
@@ -39,6 +42,11 @@ export function NewYearGreeting() {
     closeTimerRef.current = window.setTimeout(() => {
       setVisible(false)
       setExiting(false)
+      const prev = previousFocusRef.current
+      previousFocusRef.current = null
+      if (prev && typeof prev.focus === 'function' && document.contains(prev)) {
+        prev.focus()
+      }
     }, 320)
   }, [])
 
@@ -62,11 +70,46 @@ export function NewYearGreeting() {
 
   useEffect(() => {
     if (!visible) return
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const focusTimer = window.setTimeout(() => {
+      continueBtnRef.current?.focus()
+    }, 10)
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') dismiss()
+      if (e.key === 'Escape') {
+        dismiss()
+        return
+      }
+      if (e.key === 'Tab') {
+        const focusables = [closeBtnRef.current, continueBtnRef.current].filter(
+          (el): el is HTMLButtonElement => Boolean(el),
+        )
+        if (focusables.length === 0) return
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !focusables.includes(document.activeElement as HTMLButtonElement)
+          ) {
+            e.preventDefault()
+            last.focus()
+          }
+        } else if (
+          document.activeElement === last ||
+          !focusables.includes(document.activeElement as HTMLButtonElement)
+        ) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      window.clearTimeout(focusTimer)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [visible, dismiss])
 
   useEffect(() => {
@@ -80,7 +123,7 @@ export function NewYearGreeting() {
   return (
     <div
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-labelledby="ny-web-greeting-title"
       aria-describedby="ny-web-greeting-desc"
       onClick={dismiss}
@@ -116,6 +159,7 @@ export function NewYearGreeting() {
         className="ny-card-reveal relative w-full max-w-md rounded-2xl border border-primary/40 bg-card/95 p-6 sm:p-8 text-center shadow-2xl"
       >
         <button
+          ref={closeBtnRef}
           type="button"
           onClick={dismiss}
           aria-label="Close New Year greeting"
@@ -180,6 +224,7 @@ export function NewYearGreeting() {
 
         <div className="mt-6 flex justify-center">
           <button
+            ref={continueBtnRef}
             type="button"
             onClick={dismiss}
             className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-primary px-6 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
