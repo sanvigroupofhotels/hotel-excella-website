@@ -109,10 +109,57 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Contact (2nd) */}
+          <div>
+            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Contact Us</h3>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <a
+                  href="tel:+919985908131"
+                  className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span>{site.phonePrimary}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:hotelexcellavizag@gmail.com"
+                  className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Mail className="h-4 w-4 shrink-0" />
+                  <span>hotelexcellavizag@gmail.com</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Address (3rd) */}
+          <div>
+            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Address</h3>
+            <div className="mt-4">
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-col items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <MapPin className="h-4 w-4 shrink-0" />
+                <span>
+                  386 Revenue Employees Co-operative Society Colony,
+                  <br />
+                  Vishalakshi Nagar,
+                  <br />
+                  Visakhapatnam, Andhra Pradesh 530043
+                </span>
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links (4th, after Address, 2-column grid) */}
           <div>
             <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Quick Links</h3>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
               {mainNavigation.map((item) => (
                 <li key={item.name}>
                   {"external" in item && item.external ? (
@@ -146,53 +193,6 @@ export function Footer() {
               ))}
             </ul>
           </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Contact Us</h3>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href="tel:+919985908131"
-                  className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Phone className="h-4 w-4 shrink-0" />
-                  <span>{site.phonePrimary}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:hotelexcellavizag@gmail.com"
-                  className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Mail className="h-4 w-4 shrink-0" />
-                  <span>hotelexcellavizag@gmail.com</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Address */}
-          <div>
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Address</h3>
-            <div className="mt-4">
-              <a
-                href={site.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex flex-col items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <MapPin className="h-4 w-4 shrink-0" />
-                <span>
-                  386 Revenue Employees Co-operative Society Colony,
-                  <br />
-                  Vishalakshi Nagar,
-                  <br />
-                  Visakhapatnam, Andhra Pradesh 530043
-                </span>
-              </a>
-            </div>
-          </div>
         </div>
 
 
@@ -200,7 +200,7 @@ export function Footer() {
           <h3 className="font-serif text-2xl font-bold text-foreground">Explore More About Hotel Excella</h3>
           <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <FooterHub title="Location Pages" links={locationHubLinks} />
-            <FooterHub title="Attraction Pages" links={attractionHubLinks} />
+            <FooterHub title="Attraction Pages" links={attractionHubLinks} twoColumn />
             <FooterHub title="Room Pages" links={roomHubLinks} />
             <FooterHub title="Hotel Guides" links={hotelGuideLinks} />
           </div>
@@ -217,11 +217,19 @@ export function Footer() {
 }
 
 
-function FooterHub({ title, links }: { title: string; links: { name: string; href: string }[] }) {
+function FooterHub({
+  title,
+  links,
+  twoColumn = false,
+}: {
+  title: string
+  links: { name: string; href: string }[]
+  twoColumn?: boolean
+}) {
   return (
     <div>
       <h4 className="text-sm font-semibold uppercase tracking-wider text-primary">{title}</h4>
-      <ul className="mt-4 space-y-2">
+      <ul className={twoColumn ? "mt-4 grid grid-cols-2 gap-x-4 gap-y-2" : "mt-4 space-y-2"}>
         {links.map((link) => (
           <li key={`${title}-${link.href}`}>
             <Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
