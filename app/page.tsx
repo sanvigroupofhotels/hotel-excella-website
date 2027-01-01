@@ -233,11 +233,11 @@ export default function HomePage() {
               {valueCards.map((card, idx) => (
                 <div
                   key={card.title}
-                  className={`group rounded-xl border border-border bg-card p-3.5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-4 lg:rounded-2xl lg:p-5 ${
+                  className={`group rounded-xl border border-border bg-card p-3.5 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-4 lg:rounded-2xl lg:p-5 ${
                     idx === valueCards.length - 1 ? "min-[340px]:col-span-2 sm:col-span-1" : ""
                   }`}
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9">
+                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9">
                     <card.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
                   <h3 className="mt-2.5 text-xs sm:text-sm lg:text-base leading-snug font-semibold text-foreground">
