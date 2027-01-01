@@ -44,15 +44,15 @@ export function HeroBookingBar() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-6 rounded-2xl border border-white/15 bg-black/65 p-3 sm:p-4 backdrop-blur-md shadow-xl max-w-2xl"
+      className="w-full rounded-2xl border border-white/15 bg-black/65 p-3.5 sm:p-4 backdrop-blur-md shadow-xl"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
-        <div className="space-y-1">
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end text-left">
+        <div className="min-w-0 space-y-1.5">
           <label
             htmlFor="hero-checkin"
             className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#f2d28f]"
           >
-            <Calendar className="h-3.5 w-3.5" /> Check-In
+            <Calendar className="h-3.5 w-3.5 shrink-0" /> Check-In
           </label>
           <input
             id="hero-checkin"
@@ -68,16 +68,16 @@ export function HeroBookingBar() {
                 setCheckOut(formatLocalYmd(nextDay))
               }
             }}
-            className="w-full h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-base sm:text-sm text-white focus:border-[#f2d28f] focus:outline-none"
+            className="w-full min-w-0 h-11 appearance-none rounded-lg border border-white/20 bg-white/10 px-3 text-base sm:text-sm text-white focus:border-[#f2d28f] focus:outline-none"
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1.5">
           <label
             htmlFor="hero-checkout"
             className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#f2d28f]"
           >
-            <Calendar className="h-3.5 w-3.5" /> Check-Out
+            <Calendar className="h-3.5 w-3.5 shrink-0" /> Check-Out
           </label>
           <input
             id="hero-checkout"
@@ -85,22 +85,22 @@ export function HeroBookingBar() {
             min={checkIn || today}
             value={checkOut}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="w-full h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-base sm:text-sm text-white focus:border-[#f2d28f] focus:outline-none"
+            className="w-full min-w-0 h-11 appearance-none rounded-lg border border-white/20 bg-white/10 px-3 text-base sm:text-sm text-white focus:border-[#f2d28f] focus:outline-none"
           />
         </div>
 
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1.5">
           <label
             htmlFor="hero-guests"
             className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#f2d28f]"
           >
-            <Users className="h-3.5 w-3.5" /> Guests
+            <Users className="h-3.5 w-3.5 shrink-0" /> Guests
           </label>
           <select
             id="hero-guests"
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="w-full h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-base sm:text-sm text-white focus:border-[#f2d28f] focus:outline-none"
+            className="w-full min-w-0 h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-base sm:text-sm text-white focus:border-[#f2d28f] focus:outline-none"
           >
             <option value="1" className="text-black">1 Guest</option>
             <option value="2" className="text-black">2 Guests</option>
@@ -113,8 +113,8 @@ export function HeroBookingBar() {
           type="submit"
           className="w-full h-11 inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition-colors"
         >
-          Check Rates
-          <ArrowRight className="h-4 w-4" />
+          <span>Check Rates</span>
+          <ArrowRight className="h-4 w-4 shrink-0" />
         </button>
       </div>
     </form>

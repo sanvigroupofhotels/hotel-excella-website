@@ -138,24 +138,24 @@ export function ReviewCarousel({
 
         {/* CTA */}
         {showCTA && (
-          <div className="text-center mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 grid grid-cols-1 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-3">
             <a
               href={site.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold shadow-sm hover:bg-primary/90 transition-colors"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-semibold shadow-sm hover:bg-primary/90 transition-colors sm:w-auto"
             >
               Read Reviews on Google
-              <ExternalLink className="h-4 w-4" />
+              <ExternalLink className="h-4 w-4 shrink-0" />
             </a>
             <a
               href="https://guest.hotelexcella.in/review?property=hotel-excella"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 border border-border bg-card text-foreground rounded-lg text-sm font-medium hover:border-primary/50 transition-colors"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-5 py-2.5 border border-border bg-card text-foreground rounded-lg text-sm font-medium hover:border-primary/50 transition-colors sm:w-auto"
             >
               Leave a Review
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4 shrink-0" />
             </a>
           </div>
         )}

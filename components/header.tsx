@@ -43,11 +43,11 @@ export function Header() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
+        <nav className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between px-4 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5" onClick={() => setMobileMenuOpen(false)}>
             <span className="sr-only">Hotel Excella</span>
-            <Image src={logoImage} alt="Hotel Excella Logo" width={120} height={60} className="h-12 w-auto" priority />
+            <Image src={logoImage} alt="Hotel Excella Logo" width={120} height={60} className="h-10 sm:h-12 w-auto" priority />
           </Link>
         </div>
 
@@ -58,7 +58,7 @@ export function Header() {
             aria-controls="mobile-main-menu"
             aria-label={mobileMenuOpen ? "Close main menu" : "Open main menu"}
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-foreground"
+            className="-m-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 text-foreground"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
@@ -81,7 +81,7 @@ export function Header() {
               More
               <ChevronDown className="h-4 w-4 transition-transform group-hover:rotate-180" />
             </button>
-            <div className="absolute right-0 top-full hidden pt-2 group-hover:block z-50">
+            <div className="absolute right-0 top-full hidden pt-2 group-hover:block group-focus-within:block z-50">
               <div className="rounded-lg bg-background border border-border shadow-lg overflow-hidden min-w-max">
                 {moreNavigation.map((item) =>
                   "external" in item && item.external ? (

@@ -163,81 +163,87 @@ const homepageFaqs = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-clip">
       <JsonLd data={[organizationSchema(), hotelSchema(), faqSchema(homepageFaqs)]} />
       <Header />
 
       <main>
-        <section className="relative flex min-h-[84vh] items-center pt-20 sm:pt-24">
+        <section className="relative flex min-h-[82vh] items-center pt-20 sm:pt-24">
           <div className="absolute inset-0 z-0">
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/exterior-nVoa2Cga1MFRzoV6YEywjt23i2QKvv.png"
               alt="Hotel Excella Exterior - Premium Hotel in Vizag"
               fill
-              className="object-cover"
+              className="object-cover object-center"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/35" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/65 to-black/85 lg:bg-gradient-to-r lg:from-black/85 lg:via-black/65 lg:to-black/40" />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:py-20 lg:py-24">
-            <div className="max-w-3xl text-left">
-              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#f2d28f]">Premium Boutique Stay</p>
-              <h1 className="mt-3 font-serif text-[2.15rem] leading-[1.08] font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-[2.7rem] lg:text-[3.35rem]">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+            <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:max-w-3xl lg:text-left">
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-[#f2d28f]">
+                Premium Boutique Stay
+              </p>
+              <h1 className="mt-3 font-serif text-[2.05rem] leading-[1.08] font-semibold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-[2.7rem] lg:text-[3.35rem]">
                 Welcome to <span className="text-[#f2d28f]">Hotel Excella</span>
               </h1>
-              <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-white/90 sm:text-[1.13rem]">
+              <p className="mx-auto mt-3.5 max-w-xl text-[0.95rem] leading-relaxed text-white/90 sm:mt-4 sm:text-[1.1rem] lg:mx-0 lg:max-w-2xl">
                 Premium comfort in the heart of Vizag with elegant rooms, warm service, and a seamless booking experience.
               </p>
 
-              <HeroBookingBar />
+              <div className="mx-auto mt-6 w-full max-w-2xl lg:mx-0">
+                <HeroBookingBar />
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <a
-                  href={bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-semibold text-primary-foreground shadow-lg shadow-black/25 transition-all duration-300 hover:bg-primary/90"
-                >
-                  <Calendar className="h-4 w-4" />
-                  Book Now
-                </a>
-                <Link
-                  href="/prebook"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-secondary/90 px-6 py-3 text-base font-semibold text-secondary-foreground shadow-lg shadow-black/20 transition-all duration-300 hover:bg-primary/15"
-                >
-                  <ClipboardCheck className="h-4 w-4" />
-                  Enquiry
-                </Link>
+                <div className="mt-3.5 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm sm:text-base font-semibold text-primary-foreground shadow-lg shadow-black/25 transition-all duration-300 hover:bg-primary/90 sm:w-auto sm:min-w-[164px]"
+                  >
+                    <Calendar className="h-4 w-4 shrink-0" />
+                    <span>Book Now</span>
+                  </a>
+                  <Link
+                    href="/prebook"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-primary/80 bg-secondary/90 px-6 py-3 text-sm sm:text-base font-semibold text-secondary-foreground shadow-lg shadow-black/20 transition-all duration-300 hover:bg-primary/15 sm:w-auto sm:min-w-[164px]"
+                  >
+                    <ClipboardCheck className="h-4 w-4 shrink-0" />
+                    <span>Enquiry</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="pt-10 pb-8 lg:pt-12 lg:pb-10">
-          <div className="mx-auto max-w-7xl px-4">
+        <section className="py-12 sm:py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h2 className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
                 Why Choose <span className="text-primary">Hotel Excella</span>
               </h2>
-              <p className="mt-3 text-base text-muted-foreground lg:text-lg">
+              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground lg:text-lg">
                 Thoughtfully designed features and hospitality that make every stay exceptional.
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-4">
-              {valueCards.map((card) => (
+            <div className="mt-8 grid grid-cols-1 min-[340px]:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+              {valueCards.map((card, idx) => (
                 <div
                   key={card.title}
-                  className="group rounded-lg border border-border bg-card p-2 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:rounded-xl sm:p-3 lg:rounded-2xl lg:p-4"
+                  className={`group rounded-xl border border-border bg-card p-3.5 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-4 lg:rounded-2xl lg:p-5 ${
+                    idx === valueCards.length - 1 ? "min-[340px]:col-span-2 sm:col-span-1" : ""
+                  }`}
                 >
-                  <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9 sm:rounded-lg">
-                    <card.icon className="h-3.5 w-3.5 sm:h-4.5 sm:w-4.5 lg:h-5 lg:w-5" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:h-9 sm:w-9">
+                    <card.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                   </div>
-                  <h3 className="mt-2 text-[11px] leading-snug font-semibold text-foreground sm:mt-2.5 sm:text-sm lg:text-base">
+                  <h3 className="mt-2.5 text-xs sm:text-sm lg:text-base leading-snug font-semibold text-foreground">
                     {card.title}
                   </h3>
-                  <p className="mt-1 text-[10px] leading-snug text-muted-foreground sm:text-xs sm:leading-relaxed lg:text-sm">
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground lg:text-sm">
                     {card.description}
                   </p>
                 </div>
@@ -246,8 +252,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="bg-card pt-8 pb-12 lg:pt-10 lg:pb-14">
-          <div className="mx-auto max-w-7xl px-4">
+        <section className="bg-card py-12 sm:py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h2 className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
                 Our <span className="text-primary">Rooms</span>
@@ -280,21 +286,21 @@ export default function HomePage() {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-6 flex flex-wrap gap-3">
+                    <div className="mt-6 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap">
                       <Link
                         href={`/rooms/${room.slug}`}
-                        className="inline-flex items-center gap-2 rounded-lg border border-primary px-6 py-3 text-sm font-semibold text-primary transition-all duration-300 hover:bg-primary/10"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-all duration-300 hover:bg-primary/10 sm:w-auto"
                       >
                         View Room
-                        <ArrowRight className="h-4 w-4" />
+                        <ArrowRight className="h-4 w-4 shrink-0" />
                       </Link>
                       <a
                         href={`${bookingUrl}?room=${encodeURIComponent(room.bookingParam)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 sm:w-auto"
                       >
-                        <Calendar className="h-4 w-4" />
+                        <Calendar className="h-4 w-4 shrink-0" />
                         Book Now
                       </a>
                     </div>
@@ -305,8 +311,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="pt-8 pb-10 lg:pt-10 lg:pb-12">
-          <div className="mx-auto max-w-7xl px-4 text-center">
+        <section className="py-12 sm:py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
               Experience <span className="text-primary">Hotel Excella</span>
             </h2>
