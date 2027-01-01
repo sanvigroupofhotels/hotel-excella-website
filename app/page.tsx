@@ -193,26 +193,7 @@ export default function HomePage() {
               </p>
 
               <div className="mx-auto mt-6 w-full max-w-2xl">
-                <HeroBookingBar />
-
-                <div className="mt-3.5 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
-                  <a
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm sm:text-base font-semibold text-primary-foreground shadow-lg shadow-black/25 transition-all duration-300 hover:bg-primary/90 sm:w-auto sm:min-w-[164px]"
-                  >
-                    <Calendar className="h-4 w-4 shrink-0" />
-                    <span>Book Now</span>
-                  </a>
-                  <Link
-                    href="/prebook"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-primary/80 bg-secondary/90 px-6 py-3 text-sm sm:text-base font-semibold text-secondary-foreground shadow-lg shadow-black/20 transition-all duration-300 hover:bg-primary/15 sm:w-auto sm:min-w-[164px]"
-                  >
-                    <ClipboardCheck className="h-4 w-4 shrink-0" />
-                    <span>Enquiry</span>
-                  </Link>
-                </div>
+                <HeroBookingBar showHeroActions />
               </div>
             </div>
           </div>
