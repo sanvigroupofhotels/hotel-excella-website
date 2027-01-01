@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
 import { AttributionTracker } from '@/components/attribution-tracker'
+import { NewYearGreeting } from '@/components/new-year-greeting'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -88,6 +89,8 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <AttributionTracker />
         </Suspense>
+
+        <NewYearGreeting />
 
         {children}
 
