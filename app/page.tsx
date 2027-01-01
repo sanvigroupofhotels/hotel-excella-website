@@ -193,26 +193,7 @@ export default function HomePage() {
               </p>
 
               <div className="mx-auto mt-6 w-full max-w-2xl">
-                <HeroBookingBar />
-
-                <div className="mt-3.5 grid grid-cols-1 min-[340px]:grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
-                  <a
-                    href={bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm sm:text-base font-semibold text-primary-foreground shadow-lg shadow-black/25 transition-all duration-300 hover:bg-primary/90 sm:w-auto sm:min-w-[164px]"
-                  >
-                    <Calendar className="h-4 w-4 shrink-0" />
-                    <span>Book Now</span>
-                  </a>
-                  <Link
-                    href="/prebook"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-primary/80 bg-secondary/90 px-6 py-3 text-sm sm:text-base font-semibold text-secondary-foreground shadow-lg shadow-black/20 transition-all duration-300 hover:bg-primary/15 sm:w-auto sm:min-w-[164px]"
-                  >
-                    <ClipboardCheck className="h-4 w-4 shrink-0" />
-                    <span>Enquiry</span>
-                  </Link>
-                </div>
+                <HeroBookingBar showHeroActions />
               </div>
             </div>
           </div>
@@ -350,30 +331,6 @@ export default function HomePage() {
           showCTA={true}
         />
 
-        <section className="px-4 py-12 lg:py-16 border-t border-border/60" aria-labelledby="homepage-faq-heading">
-          <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-8">
-              <h2 id="homepage-faq-heading" className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
-                Frequently Asked <span className="text-primary">Questions</span>
-              </h2>
-              <p className="mt-3 text-base text-muted-foreground">
-                Quick answers on check-in timings, rooms, location, and direct booking at Hotel Excella, Vizag.
-              </p>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {homepageFaqs.map((faq) => (
-                <div
-                  key={faq.question}
-                  className="rounded-xl border border-border bg-card p-5 text-center"
-                >
-                  <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="bg-card pt-8 pb-12 lg:pt-10 lg:pb-16">
           <div className="mx-auto max-w-4xl px-4 text-center">
             <h2 className="text-balance font-serif text-3xl font-bold text-foreground lg:text-4xl">
@@ -408,6 +365,30 @@ export default function HomePage() {
                 <MessageCircle className="h-5 w-5" />
                 WhatsApp
               </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-12 lg:py-16 border-t border-border/60" aria-labelledby="homepage-faq-heading">
+          <div className="mx-auto max-w-4xl">
+            <div className="text-center mb-8">
+              <h2 id="homepage-faq-heading" className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
+                Frequently Asked <span className="text-primary">Questions</span>
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Quick answers on check-in timings, rooms, location, and direct booking at Hotel Excella, Vizag.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {homepageFaqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-xl border border-border bg-card p-5 text-center"
+                >
+                  <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -198,9 +198,9 @@ export function Footer() {
 
         <div className="mt-12 rounded-3xl border border-border bg-background/50 p-6 md:p-8">
           <h3 className="font-serif text-2xl font-bold text-foreground">Explore More About Hotel Excella</h3>
-          <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-5">
             <FooterHub title="Location Pages" links={locationHubLinks} />
-            <FooterHub title="Attraction Pages" links={attractionHubLinks} twoColumn />
+            <FooterHub title="Attraction Pages" links={attractionHubLinks} twoColumn className="md:col-span-2" />
             <FooterHub title="Room Pages" links={roomHubLinks} />
             <FooterHub title="Hotel Guides" links={hotelGuideLinks} />
           </div>
@@ -221,18 +221,23 @@ function FooterHub({
   title,
   links,
   twoColumn = false,
+  className = "",
 }: {
   title: string
   links: { name: string; href: string }[]
   twoColumn?: boolean
+  className?: string
 }) {
   return (
-    <div>
+    <div className={className}>
       <h4 className="text-sm font-semibold uppercase tracking-wider text-primary">{title}</h4>
-      <ul className={twoColumn ? "mt-4 grid grid-cols-2 gap-x-4 gap-y-2" : "mt-4 space-y-2"}>
+      <ul className={twoColumn ? "mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 items-start" : "mt-4 space-y-2"}>
         {links.map((link) => (
           <li key={`${title}-${link.href}`}>
-            <Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link
+              href={link.href}
+              className="block text-sm leading-snug text-muted-foreground transition-colors hover:text-foreground"
+            >
               {link.name}
             </Link>
           </li>

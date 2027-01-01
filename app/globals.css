@@ -150,3 +150,11 @@
   }
 }
 @media print { .ny-greeting-overlay { display: none; } }
+
+@media (max-width: 639px) {
+  input[type="date"].hero-date-input::-webkit-datetime-edit {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+}
