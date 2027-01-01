@@ -62,11 +62,11 @@ const moreNavigation = [
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border">
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16 text-center">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="inline-block rounded-lg bg-white/95 px-2.5 py-1.5 shadow-xs">
+            <Link href="/" className="mx-auto inline-block rounded-lg bg-white/95 px-2.5 py-1.5 shadow-xs">
               <Image
                 src={logoImage}
                 alt="Hotel Excella Logo"
@@ -75,10 +75,10 @@ export function Footer() {
                 className="h-12 w-auto"
               />
             </Link>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+            <p className="mx-auto mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
               Premium Smart Stay in the heart of Vizag. Experience comfort, cleanliness, and convenience.
             </p>
-            <div className="mt-6 flex gap-4">
+            <div className="mt-6 flex justify-center gap-4">
               <a
                 href={site.sameAs[0]}
                 target="_blank"
@@ -109,10 +109,57 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Contact (2nd) */}
+          <div>
+            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Contact Us</h3>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <a
+                  href="tel:+919985908131"
+                  className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span>{site.phonePrimary}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:hotelexcellavizag@gmail.com"
+                  className="inline-flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Mail className="h-4 w-4 shrink-0" />
+                  <span>hotelexcellavizag@gmail.com</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Address (3rd) */}
+          <div>
+            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Address</h3>
+            <div className="mt-4">
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-col items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <MapPin className="h-4 w-4 shrink-0" />
+                <span>
+                  386 Revenue Employees Co-operative Society Colony,
+                  <br />
+                  Vishalakshi Nagar,
+                  <br />
+                  Visakhapatnam, Andhra Pradesh 530043
+                </span>
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links (4th, after Address, 2-column grid) */}
           <div>
             <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Quick Links</h3>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
               {mainNavigation.map((item) => (
                 <li key={item.name}>
                   {"external" in item && item.external ? (
@@ -146,53 +193,6 @@ export function Footer() {
               ))}
             </ul>
           </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Contact Us</h3>
-            <ul className="mt-4 space-y-3">
-              <li>
-                <a
-                  href="tel:+919985908131"
-                  className="flex items-start gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Phone className="h-4 w-4 mt-0.5 shrink-0" />
-                  <span>{site.phonePrimary}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:hotelexcellavizag@gmail.com"
-                  className="flex items-start gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Mail className="h-4 w-4 mt-0.5 shrink-0" />
-                  <span>hotelexcellavizag@gmail.com</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Address */}
-          <div>
-            <h3 className="text-sm font-semibold text-primary uppercase tracking-wider">Address</h3>
-            <div className="mt-4">
-              <a
-                href={site.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
-                <span>
-                  386 Revenue Employees Co-operative Society Colony,
-                  <br />
-                  Vishalakshi Nagar,
-                  <br />
-                  Visakhapatnam, Andhra Pradesh 530043
-                </span>
-              </a>
-            </div>
-          </div>
         </div>
 
 
@@ -200,7 +200,7 @@ export function Footer() {
           <h3 className="font-serif text-2xl font-bold text-foreground">Explore More About Hotel Excella</h3>
           <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             <FooterHub title="Location Pages" links={locationHubLinks} />
-            <FooterHub title="Attraction Pages" links={attractionHubLinks} />
+            <FooterHub title="Attraction Pages" links={attractionHubLinks} twoColumn />
             <FooterHub title="Room Pages" links={roomHubLinks} />
             <FooterHub title="Hotel Guides" links={hotelGuideLinks} />
           </div>
@@ -217,11 +217,19 @@ export function Footer() {
 }
 
 
-function FooterHub({ title, links }: { title: string; links: { name: string; href: string }[] }) {
+function FooterHub({
+  title,
+  links,
+  twoColumn = false,
+}: {
+  title: string
+  links: { name: string; href: string }[]
+  twoColumn?: boolean
+}) {
   return (
     <div>
       <h4 className="text-sm font-semibold uppercase tracking-wider text-primary">{title}</h4>
-      <ul className="mt-4 space-y-2">
+      <ul className={twoColumn ? "mt-4 grid grid-cols-2 gap-x-4 gap-y-2" : "mt-4 space-y-2"}>
         {links.map((link) => (
           <li key={`${title}-${link.href}`}>
             <Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
