@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer"
 import { StickyCTA } from "@/components/sticky-cta"
 import { HeroBookingBar } from "@/components/hero-booking-bar"
 import { ReviewCarousel } from "@/components/reviews/review-carousel"
+import { HomepageFaqAccordion } from "@/components/homepage-faq-accordion"
 import { JsonLd } from "@/components/seo/json-ld"
 import { faqSchema, hotelSchema, organizationSchema } from "@/lib/seo/schema"
 import { featuredReviews, GOOGLE_LISTING_RATING, GOOGLE_LISTING_REVIEW_COUNT } from "@/lib/reviews"
@@ -378,25 +379,15 @@ export default function HomePage() {
 
         <section className="px-4 py-12 lg:py-16 border-t border-border/60" aria-labelledby="homepage-faq-heading">
           <div className="mx-auto max-w-4xl">
-            <div className="text-center mb-8">
-              <h2 id="homepage-faq-heading" className="font-serif text-3xl font-bold text-foreground lg:text-4xl">
+            <div className="text-center mb-6 sm:mb-8">
+              <h2 id="homepage-faq-heading" className="font-serif text-2xl font-bold text-foreground sm:text-3xl lg:text-4xl">
                 Frequently Asked <span className="text-primary">Questions</span>
               </h2>
-              <p className="mt-3 text-base text-muted-foreground">
+              <p className="mt-2.5 text-sm text-muted-foreground sm:mt-3 sm:text-base">
                 Quick answers on check-in timings, rooms, location, and direct booking at Hotel Excella, Vizag.
               </p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {homepageFaqs.map((faq) => (
-                <div
-                  key={faq.question}
-                  className="rounded-xl border border-border bg-card p-5 text-center"
-                >
-                  <h3 className="text-sm font-semibold text-foreground">{faq.question}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
+            <HomepageFaqAccordion faqs={homepageFaqs} />
           </div>
         </section>
       </main>
